@@ -1,0 +1,13 @@
+{
+  "appId": "in.co.dnk.hindacc",
+  "appName": "Hind Acc 10.0",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https",
+    "allowNavigation": ["a.dnk.co.in"]
+  },
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#0b1120"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Hind Acc 10.0",
+  "description": "Mobile-first multi-company, multi-year accounting and voucher management web app with live PHP/MySQL API integration, preview mode, Indian currency formatting, and A4 PDF ledger exports.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

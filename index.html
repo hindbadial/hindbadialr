@@ -1,0 +1,4248 @@
+<!doctype html>
+<html lang="en" data-font="M">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Hind Acc 10.0</title>
+  <meta name="description" content="Mobile-first multi-company, multi-year accounting and voucher management web app." />
+  <meta property="og:title" content="Hind Acc 10.0" />
+  <meta property="og:description" content="Mobile-first multi-company, multi-year accounting and voucher management web app." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#1e3a8a" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Hind Acc" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/pwa-192x192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- jsPDF + jsPDF-AutoTable for A4 Ledger & Report PDF Exports -->
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+  <style>
+    :root {
+      --bg: #f3f5fa;
+      --bg-subtle: #e9edf5;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --surface-hover: #f1f5f9;
+      --text: #0f172a;
+      --text-2: #334155;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-soft: #eff6ff;
+      --primary-ink: #ffffff;
+
+      --dr-bg: #dbeafe;
+      --dr-text: #1e40af;
+      --dr-border: #bfdbfe;
+
+      --cr-bg: #ffe4e6;
+      --cr-text: #be123c;
+      --cr-border: #fecdd3;
+
+      --teal-bg: #ccfbf1;
+      --teal-text: #0f766e;
+
+      --emerald-bg: #d1fae5;
+      --emerald-text: #047857;
+
+      --amber-bg: #fef3c7;
+      --amber-text: #b45309;
+
+      --indigo-bg: #e0e7ff;
+      --indigo-text: #4338ca;
+
+      --violet-bg: #ede9fe;
+      --violet-text: #6d28d9;
+
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --success: #059669;
+      --success-soft: #ecfdf5;
+
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px -8px rgba(15, 23, 42, 0.12), 0 2px 6px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 18px 42px -12px rgba(15, 23, 42, 0.22);
+      --topbar-bg: rgba(255, 255, 255, 0.88);
+      --overlay: rgba(15, 23, 42, 0.48);
+
+      --radius-sm: 0.625rem;
+      --radius-md: 0.875rem;
+      --radius-lg: 1.25rem;
+      --radius-full: 9999px;
+
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    html.dark {
+      --bg: #0b1120;
+      --bg-subtle: #111827;
+      --surface: #131c31;
+      --surface-2: #19243d;
+      --surface-hover: #1e2a45;
+      --text: #f1f5f9;
+      --text-2: #cbd5e1;
+      --muted: #94a3b8;
+      --border: #24324d;
+      --border-strong: #334566;
+
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --primary-soft: rgba(59, 130, 246, 0.16);
+      --primary-ink: #ffffff;
+
+      --dr-bg: rgba(59, 130, 246, 0.2);
+      --dr-text: #93c5fd;
+      --dr-border: rgba(96, 165, 250, 0.35);
+
+      --cr-bg: rgba(244, 63, 94, 0.2);
+      --cr-text: #fda4af;
+      --cr-border: rgba(251, 113, 133, 0.35);
+
+      --teal-bg: rgba(20, 184, 166, 0.18);
+      --teal-text: #5eead4;
+
+      --emerald-bg: rgba(16, 185, 129, 0.18);
+      --emerald-text: #6ee7b7;
+
+      --amber-bg: rgba(245, 158, 11, 0.18);
+      --amber-text: #fcd34d;
+
+      --indigo-bg: rgba(99, 102, 241, 0.22);
+      --indigo-text: #a5b4fc;
+
+      --violet-bg: rgba(139, 92, 246, 0.2);
+      --violet-text: #c4b5fd;
+
+      --danger: #f87171;
+      --danger-soft: rgba(239, 68, 68, 0.14);
+      --success: #34d399;
+      --success-soft: rgba(16, 185, 129, 0.14);
+
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 10px 28px -8px rgba(0, 0, 0, 0.45);
+      --shadow-lg: 0 22px 48px -12px rgba(0, 0, 0, 0.65);
+      --topbar-bg: rgba(19, 28, 49, 0.88);
+      --overlay: rgba(2, 6, 23, 0.72);
+    }
+
+    /* Root font-size scaling persisted in localStorage (S / M / L / XL) */
+    html[data-font="S"] { font-size: 14px; }
+    html[data-font="M"] { font-size: 16px; }
+    html[data-font="L"] { font-size: 18px; }
+    html[data-font="XL"] { font-size: 20px; }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      transition: background-color 180ms var(--ease), color 180ms var(--ease);
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: 1rem;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      padding: 0;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      height: 3.6rem;
+      background: var(--topbar-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 72rem;
+      margin: 0 auto;
+      height: 100%;
+      padding: 0 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.625rem;
+      min-width: 0;
+      text-align: left;
+    }
+
+    .brand-mark {
+      width: 2.25rem;
+      height: 2.25rem;
+      border-radius: 0.65rem;
+      background: linear-gradient(135deg, #1d4ed8, #0f766e);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: -0.02em;
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.25);
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-weight: 700;
+      font-size: 1rem;
+      line-height: 1.15;
+      white-space: nowrap;
+      letter-spacing: -0.015em;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 44vw;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.375rem;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      min-width: 2.6rem;
+      min-height: 2.6rem;
+      border-radius: var(--radius-sm);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-2);
+      transition: background-color 150ms var(--ease), color 150ms var(--ease), transform 120ms var(--ease);
+    }
+
+    .icon-btn:hover { background: var(--surface-hover); color: var(--text); }
+    .icon-btn:active { transform: scale(0.95); }
+    .icon-btn:disabled { opacity: 0.38; cursor: not-allowed; }
+    .icon-btn.bordered {
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .icon-btn.danger-hover:hover:not(:disabled) {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+    .icon-btn.primary-soft {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    /* Main Layout */
+    .main-shell {
+      max-width: 72rem;
+      margin: 0 auto;
+      padding: 1.25rem 1rem 6rem;
+    }
+
+    .main-shell.has-bottom-bar {
+      padding-bottom: 6.5rem;
+    }
+
+    .login-shell {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem 1rem 2rem;
+    }
+
+    .login-grid {
+      width: 100%;
+      max-width: 58rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    @media (min-width: 900px) {
+      .login-grid {
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 2.5rem;
+      }
+      .topbar-inner { padding: 0 1.5rem; }
+      .main-shell { padding: 1.75rem 1.5rem 6rem; }
+    }
+
+    .login-hero {
+      padding: 0.5rem 0;
+      text-align: center;
+    }
+
+    @media (min-width: 900px) {
+      .login-hero { text-align: left; }
+    }
+
+    .login-hero h1 {
+      font-size: clamp(1.9rem, 4vw, 2.85rem);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin: 0.75rem 0 0.65rem;
+      text-wrap: balance;
+    }
+
+    .login-hero p {
+      color: var(--muted);
+      font-size: 0.98rem;
+      margin: 0;
+      max-width: 44ch;
+    }
+
+    @media (max-width: 899px) {
+      .login-hero p { margin: 0 auto; }
+      .login-feature-list { display: none; }
+    }
+
+    .login-feature-list {
+      margin-top: 1.75rem;
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .login-feature {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: var(--text-2);
+      font-size: 0.92rem;
+    }
+
+    .login-feature-icon {
+      width: 2.25rem;
+      height: 2.25rem;
+      border-radius: 0.625rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      padding: 1.25rem;
+    }
+
+    .card.pad-lg { padding: 1.5rem; }
+
+    .section-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .page-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 0;
+      line-height: 1.2;
+    }
+
+    .page-sub {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin: 0.25rem 0 0;
+    }
+
+    /* Segmented Controls */
+    .segmented {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: 1fr;
+      gap: 0.25rem;
+      padding: 0.25rem;
+      background: var(--bg-subtle);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+    }
+
+    .seg-btn {
+      min-height: 2.35rem;
+      padding: 0.35rem 0.6rem;
+      border-radius: calc(var(--radius-sm) - 0.18rem);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      white-space: nowrap;
+      transition: background-color 150ms var(--ease), color 150ms var(--ease), box-shadow 150ms var(--ease);
+    }
+
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .seg-btn.active-dr {
+      background: var(--dr-bg);
+      color: var(--dr-text);
+      box-shadow: inset 0 0 0 1px var(--dr-border);
+    }
+
+    .seg-btn.active-cr {
+      background: var(--cr-bg);
+      color: var(--cr-text);
+      box-shadow: inset 0 0 0 1px var(--cr-border);
+    }
+
+    .seg-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    /* Font scale mini bar */
+    .font-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.15rem;
+      padding: 0.18rem;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .font-btn {
+      min-width: 1.85rem;
+      height: 1.85rem;
+      border-radius: 0.4rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 140ms var(--ease);
+    }
+
+    .font-btn.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Forms */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    @media (min-width: 720px) {
+      .form-grid.cols-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .form-grid .span-2 {
+        grid-column: span 2;
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .field label {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-2);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .field-hint {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .input, .select, .textarea {
+      width: 100%;
+      min-height: 2.85rem;
+      padding: 0.6rem 0.85rem;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text);
+      outline: none;
+      transition: border-color 150ms var(--ease), background-color 150ms var(--ease), box-shadow 150ms var(--ease);
+    }
+
+    .input:hover, .select:hover, .textarea:hover {
+      border-color: var(--border-strong);
+    }
+
+    .input:focus, .select:focus, .textarea:focus {
+      background: var(--surface);
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    .textarea {
+      min-height: 4.75rem;
+      resize: vertical;
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-wrap .input { padding-right: 2.9rem; }
+    .input-wrap.has-lead .input { padding-left: 2.6rem; }
+
+    .input-lead {
+      position: absolute;
+      left: 0.85rem;
+      color: var(--muted);
+      pointer-events: none;
+      display: inline-flex;
+    }
+
+    .input-trail-btn {
+      position: absolute;
+      right: 0.25rem;
+      min-width: 2.4rem;
+      min-height: 2.4rem;
+      border-radius: 0.5rem;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .input-trail-btn:hover { color: var(--text); background: var(--surface-hover); }
+
+    /* Buttons */
+    .btn {
+      min-height: 2.85rem;
+      padding: 0.6rem 1.15rem;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.92rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      white-space: nowrap;
+      transition: background-color 150ms var(--ease), transform 120ms var(--ease), opacity 150ms var(--ease);
+    }
+
+    .btn:active:not(:disabled) { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-block { width: 100%; }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-ink);
+      box-shadow: 0 4px 14px -4px rgba(29, 78, 216, 0.45);
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover:not(:disabled) { background: var(--surface-hover); }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+    }
+    .btn-danger:hover:not(:disabled) { filter: brightness(0.93); }
+
+    .btn-ghost {
+      color: var(--text-2);
+    }
+    .btn-ghost:hover:not(:disabled) { background: var(--surface-hover); color: var(--text); }
+
+    .btn-sm {
+      min-height: 2.3rem;
+      padding: 0.35rem 0.75rem;
+      font-size: 0.82rem;
+    }
+
+    /* Dr / Cr Badges */
+    .drcr-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.14rem 0.48rem;
+      border-radius: 0.375rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      line-height: 1.3;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .drcr-dr {
+      background: var(--dr-bg);
+      color: var(--dr-text);
+      border: 1px solid var(--dr-border);
+    }
+
+    .drcr-cr {
+      background: var(--cr-bg);
+      color: var(--cr-text);
+      border: 1px solid var(--cr-border);
+    }
+
+    .amt-dr { color: var(--dr-text); }
+    .amt-cr { color: var(--cr-text); }
+
+    /* Alerts */
+    .alert {
+      padding: 0.75rem 0.9rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      line-height: 1.4;
+    }
+
+    .alert-error {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid rgba(220, 38, 38, 0.25);
+    }
+
+    .alert-info {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--dr-border);
+    }
+
+    .alert-success {
+      background: var(--success-soft);
+      color: var(--success);
+      border: 1px solid rgba(5, 150, 105, 0.25);
+    }
+
+    /* Tile Grids (Main Menu, Year Select, Reports Hub) */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.875rem;
+    }
+
+    @media (min-width: 720px) {
+      .menu-grid.cols-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.15rem;
+      }
+      .menu-grid.cols-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+      }
+    }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.95rem 1.05rem;
+      text-align: left;
+      transition: transform 150ms var(--ease), border-color 150ms var(--ease), box-shadow 150ms var(--ease);
+    }
+
+    .kpi-card:hover {
+      transform: translateY(-1px);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-md);
+    }
+
+    .kpi-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .kpi-val {
+      font-size: clamp(1rem, 2.2vw, 1.35rem);
+      font-weight: 700;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+      word-break: break-word;
+    }
+
+    .module-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      width: 100%;
+      box-shadow: var(--shadow-sm);
+      transition: transform 170ms var(--ease), box-shadow 170ms var(--ease), border-color 170ms var(--ease);
+    }
+
+    .module-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-strong);
+    }
+
+    .module-card:active { transform: scale(0.99); }
+
+    @media (min-width: 720px) {
+      .menu-grid.cols-3 .module-card {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 1.45rem;
+        gap: 1rem;
+      }
+      .menu-grid.cols-3 .module-chevron { display: none; }
+    }
+
+    .module-icon {
+      width: 3.3rem;
+      height: 3.3rem;
+      border-radius: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .tone-indigo { background: var(--indigo-bg); color: var(--indigo-text); }
+    .tone-emerald { background: var(--emerald-bg); color: var(--emerald-text); }
+    .tone-amber { background: var(--amber-bg); color: var(--amber-text); }
+    .tone-blue { background: var(--dr-bg); color: var(--dr-text); }
+    .tone-rose { background: var(--cr-bg); color: var(--cr-text); }
+    .tone-teal { background: var(--teal-bg); color: var(--teal-text); }
+    .tone-violet { background: var(--violet-bg); color: var(--violet-text); }
+
+    .module-body { flex: 1; min-width: 0; }
+    .module-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin: 0 0 0.2rem;
+      color: var(--text);
+    }
+    .module-desc {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin: 0;
+      line-height: 1.4;
+    }
+    .module-chevron { color: var(--muted); flex-shrink: 0; }
+
+    /* Lists & Tables */
+    .list-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .list-row {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      transition: background-color 140ms var(--ease);
+    }
+    .list-row:last-child { border-bottom: none; }
+    .list-row:hover { background: var(--surface-hover); }
+
+    .row-main { min-width: 0; flex: 1; }
+    .row-title {
+      font-weight: 600;
+      font-size: 0.96rem;
+      color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .row-meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 0.15rem;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .row-right {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-shrink: 0;
+    }
+    .row-amount {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.18rem;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .acc-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    /* Voucher Type Selector Grid */
+    .vtype-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.5rem;
+    }
+    @media (min-width: 600px) {
+      .vtype-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+    }
+
+    .vtype-btn {
+      min-height: 3.15rem;
+      padding: 0.45rem 0.5rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.2rem;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-2);
+      transition: all 140ms var(--ease);
+    }
+
+    .vtype-btn:hover { background: var(--surface-hover); }
+    .vtype-btn.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: var(--primary);
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+    .vtype-btn.active-sale {
+      background: var(--dr-bg);
+      color: var(--dr-text);
+      border-color: var(--dr-border);
+      box-shadow: 0 0 0 1px var(--dr-text);
+    }
+    .vtype-btn.active-purchase {
+      background: var(--cr-bg);
+      color: var(--cr-text);
+      border-color: var(--cr-border);
+      box-shadow: 0 0 0 1px var(--cr-text);
+    }
+
+    /* Toggle Switch */
+    .switch-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-2);
+      cursor: pointer;
+      user-select: none;
+      min-height: 2.5rem;
+    }
+
+    .switch-track {
+      width: 2.65rem;
+      height: 1.5rem;
+      border-radius: var(--radius-full);
+      background: var(--border-strong);
+      position: relative;
+      transition: background-color 160ms var(--ease);
+      flex-shrink: 0;
+    }
+
+    .switch-track.on { background: var(--primary); }
+
+    .switch-thumb {
+      width: 1.15rem;
+      height: 1.15rem;
+      border-radius: 50%;
+      background: #fff;
+      position: absolute;
+      top: 0.175rem;
+      left: 0.175rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+      transition: transform 160ms var(--ease);
+    }
+
+    .switch-track.on .switch-thumb { transform: translateX(1.15rem); }
+
+    /* Ledger Table */
+    .ledger-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .ledger-account-row {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+      flex: 1 1 16rem;
+      min-width: 0;
+    }
+
+    .ledger-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table.ledger-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 30rem;
+    }
+
+    table.ledger-table th {
+      text-align: left;
+      padding: 0.65rem 0.75rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    table.ledger-table th.num,
+    table.ledger-table td.num {
+      text-align: right;
+    }
+
+    table.ledger-table td {
+      padding: 0.75rem;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.88rem;
+      vertical-align: middle;
+    }
+
+    table.ledger-table tr.ledger-row {
+      cursor: pointer;
+      transition: background-color 120ms var(--ease);
+    }
+    table.ledger-table tr.ledger-row:hover {
+      background: var(--surface-hover);
+    }
+    table.ledger-table tr.ledger-row.selected {
+      background: var(--primary-soft);
+    }
+    table.ledger-table tr.ledger-row.opening {
+      background: var(--surface-2);
+      cursor: default;
+    }
+    table.ledger-table tr.ledger-row.opening td {
+      color: var(--text-2);
+    }
+    table.ledger-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Mobile Ledger Cards */
+    .ledger-mobile-list {
+      display: none;
+    }
+
+    @media (max-width: 680px) {
+      .ledger-desktop-wrap { display: none; }
+      .ledger-mobile-list { display: block; }
+    }
+
+    .ledger-m-row {
+      padding: 0.8rem 0.95rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+      transition: background-color 120ms var(--ease);
+    }
+    .ledger-m-row:last-child { border-bottom: none; }
+    .ledger-m-row.selected { background: var(--primary-soft); }
+    .ledger-m-row.opening { background: var(--surface-2); }
+
+    .type-tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .lock-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      color: var(--muted);
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+
+    /* Floating Bottom Action Buttons & Closing Balance Pill */
+    .fab-back {
+      position: fixed;
+      right: max(1rem, env(safe-area-inset-right));
+      bottom: max(1rem, env(safe-area-inset-bottom));
+      z-index: 90;
+      width: 3.15rem;
+      height: 3.15rem;
+      border-radius: var(--radius-full);
+      background: var(--text);
+      color: var(--bg);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-lg);
+      transition: transform 150ms var(--ease), opacity 150ms var(--ease);
+    }
+
+    .fab-back:hover { transform: scale(1.06); }
+    .fab-back:active { transform: scale(0.94); }
+
+    .fab-pdf {
+      position: fixed;
+      left: max(1rem, env(safe-area-inset-left));
+      bottom: max(1rem, env(safe-area-inset-bottom));
+      z-index: 60;
+      width: 3.15rem;
+      height: 3.15rem;
+      border-radius: var(--radius-full);
+      background: #be123c;
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 26px -6px rgba(190, 18, 60, 0.5);
+      transition: transform 150ms var(--ease), opacity 150ms var(--ease);
+    }
+
+    .fab-pdf:hover { transform: scale(1.06); }
+    .fab-pdf:active { transform: scale(0.94); }
+
+    .closing-pill-wrap {
+      position: fixed;
+      left: 4.8rem;
+      right: 4.8rem;
+      bottom: max(1.05rem, env(safe-area-inset-bottom));
+      z-index: 55;
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .closing-pill {
+      pointer-events: auto;
+      max-width: 100%;
+      min-height: 2.95rem;
+      padding: 0.45rem 1rem;
+      border-radius: var(--radius-full);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-lg);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .closing-pill.dr {
+      border-color: var(--dr-border);
+      background: var(--dr-bg);
+      color: var(--dr-text);
+    }
+
+    .closing-pill.cr {
+      border-color: var(--cr-border);
+      background: var(--cr-bg);
+      color: var(--cr-text);
+    }
+
+    /* Modals / Bottom Sheets */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 75;
+      background: var(--overlay);
+      backdrop-filter: blur(3px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+      animation: fadeIn 150ms var(--ease);
+    }
+
+    @media (min-width: 640px) {
+      .modal-backdrop {
+        align-items: center;
+        padding: 1.5rem;
+      }
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 32rem;
+      max-height: 88dvh;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 1.35rem 1.35rem 0 0;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      animation: slideUp 200ms var(--ease);
+    }
+
+    @media (min-width: 640px) {
+      .modal-panel {
+        border-radius: var(--radius-lg);
+      }
+    }
+
+    .modal-handle {
+      width: 2.5rem;
+      height: 0.28rem;
+      border-radius: var(--radius-full);
+      background: var(--border-strong);
+      margin: 0.65rem auto 0.15rem;
+      flex-shrink: 0;
+    }
+
+    @media (min-width: 640px) {
+      .modal-handle { display: none; }
+    }
+
+    .modal-head {
+      padding: 0.9rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-shrink: 0;
+    }
+
+    .modal-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin: 0;
+    }
+
+    .modal-body {
+      padding: 1.15rem 1.25rem;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .modal-foot {
+      padding: 0.85rem 1.25rem 1.1rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0.6rem;
+      flex-shrink: 0;
+      background: var(--surface);
+    }
+
+    /* Toasts */
+    .toast-host {
+      position: fixed;
+      top: 4.25rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      width: min(92vw, 26rem);
+      pointer-events: none;
+    }
+
+    .toast {
+      pointer-events: auto;
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-md);
+      background: var(--text);
+      color: var(--bg);
+      font-size: 0.86rem;
+      font-weight: 500;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      animation: fadeDown 180ms var(--ease);
+    }
+
+    .toast.success { background: #065f46; color: #fff; }
+    .toast.error { background: #991b1b; color: #fff; }
+
+    /* Empty & Loading States */
+    .state-box {
+      padding: 2.5rem 1.25rem;
+      text-align: center;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .spinner {
+      width: 1.6rem;
+      height: 1.6rem;
+      border: 2.5px solid var(--border-strong);
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+
+    .report-tabs {
+      display: inline-flex;
+      gap: 0.25rem;
+      padding: 0.25rem;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      margin-bottom: 1rem;
+      max-width: 100%;
+      overflow-x: auto;
+    }
+
+    .summary-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding: 1.1rem 1.25rem;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      margin-bottom: 1rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .summary-banner.dr {
+      background: var(--dr-bg);
+      border-color: var(--dr-border);
+      color: var(--dr-text);
+    }
+
+    .summary-banner.cr {
+      background: var(--cr-bg);
+      border-color: var(--cr-border);
+      color: var(--cr-text);
+    }
+
+    .summary-banner .sb-label { font-size: 0.82rem; font-weight: 600; opacity: 0.9; }
+    .summary-banner .sb-val { font-size: 1.55rem; font-weight: 700; font-family: var(--font-mono); font-variant-numeric: tabular-nums; line-height: 1.2; }
+
+    .divider { height: 1px; background: var(--border); margin: 1rem 0; }
+
+    .inline-link {
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 0.84rem;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .helper-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .mode-pill-inline {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes slideUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-host" aria-live="polite" aria-atomic="true"></div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      /* =====================================================================
+       * 1. CONSTANTS & ICONS
+       * ===================================================================== */
+      const DEFAULT_API_URL = 'https://a.dnk.co.in/api.php';
+
+      const STORAGE_KEYS = {
+        theme: 'hindacc_theme',
+        font: 'hindacc_font_scale',
+        mode: 'hindacc_mode',
+        apiUrl: 'hindacc_api_url',
+        runningBal: 'hindacc_running_bal',
+        mockDb: 'hindacc_mock_db_v1',
+        session: 'hindacc_session'
+      };
+
+      const VOUCH_TYPES = [
+        { id: 1, name: 'Adjustment', short: 'Adj', lock: null, cls: 'active' },
+        { id: 2, name: 'Cash', short: 'Cash', lock: null, cls: 'active' },
+        { id: 3, name: 'Bank', short: 'Bank', lock: null, cls: 'active' },
+        { id: 4, name: 'Sale', short: 'Sale', lock: 'Dr', cls: 'active-sale' },
+        { id: 5, name: 'Purchase', short: 'Pur', lock: 'Cr', cls: 'active-purchase' }
+      ];
+
+      const VOUCH_MAP = Object.fromEntries(VOUCH_TYPES.map((v) => [v.id, v]));
+
+      const ICONS = {
+        arrowLeft: '<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>',
+        chevronRight: '<path d="m9 18 6-6-6-6"/>',
+        sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>',
+        moon: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
+        eye: '<path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/>',
+        eyeOff: '<path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/>',
+        logOut: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/>',
+        switchUser: '<path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/>',
+        plus: '<path d="M5 12h14"/><path d="M12 5v14"/>',
+        plusCircle: '<circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/>',
+        users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+        barChart: '<path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/>',
+        bookOpen: '<path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>',
+        arrowDownLeft: '<path d="M17 7 7 17"/><path d="M17 17H7V7"/>',
+        arrowUpRight: '<path d="M7 7h10v10"/><path d="M7 17 17 7"/>',
+        calendar: '<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/>',
+        building: '<rect width="16" height="20" x="4" y="2" rx="2" ry="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/>',
+        search: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+        edit: '<path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/>',
+        trash: '<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/>',
+        lock: '<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+        download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>',
+        fileText: '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>',
+        settings: '<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>',
+        x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+        check: '<path d="M20 6 9 17l-5-5"/>',
+        alertCircle: '<circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/>',
+        refresh: '<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>',
+        wallet: '<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>',
+        shield: '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>'
+      };
+
+      function icon(name, size = 20, cls = '') {
+        const path = ICONS[name] || '';
+        return `<svg class="${cls}" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${path}</svg>`;
+      }
+
+      /* =====================================================================
+       * 2. UTILITIES
+       * ===================================================================== */
+      function esc(str) {
+        if (str === null || str === undefined) return '';
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function num(v) {
+        const n = Number(v);
+        return Number.isFinite(n) ? n : 0;
+      }
+
+      // Indian comma formatting: 1,23,456.00
+      function formatINR(value, includeDrCr = false) {
+        const n = num(value);
+        const abs = Math.abs(n);
+        const fixed = abs.toFixed(2);
+        const [intPart, decPart] = fixed.split('.');
+        let formattedInt = intPart;
+        if (intPart.length > 3) {
+          const last3 = intPart.slice(-3);
+          const rest = intPart.slice(0, -3).replace(/\B(?=(\d{2})+(?!\d))/g, ',');
+          formattedInt = `${rest},${last3}`;
+        }
+        const base = `${formattedInt}.${decPart}`;
+        if (!includeDrCr) return base;
+        if (abs < 0.005) return `${base} —`;
+        return `${base} ${n >= 0 ? 'Dr' : 'Cr'}`;
+      }
+
+      function getDrCr(signedValue) {
+        const n = num(signedValue);
+        if (Math.abs(n) < 0.005) return 'Dr';
+        return n >= 0 ? 'Dr' : 'Cr';
+      }
+
+      function drcrBadge(valueOrLabel) {
+        const label = (valueOrLabel === 'Dr' || valueOrLabel === 'Cr')
+          ? valueOrLabel
+          : getDrCr(valueOrLabel);
+        const cls = label === 'Cr' ? 'drcr-cr' : 'drcr-dr';
+        return `<span class="drcr-badge ${cls}">${label}</span>`;
+      }
+
+      function todayISO() {
+        const d = new Date();
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${y}-${m}-${day}`;
+      }
+
+      function defaultVoucherDate(fystart) {
+        const t = todayISO();
+        if (!fystart) return t;
+        return t >= fystart ? t : fystart;
+      }
+
+      function formatDate(iso) {
+        if (!iso || typeof iso !== 'string') return '';
+        const parts = iso.slice(0, 10).split('-');
+        if (parts.length !== 3) return iso;
+        const [y, m, d] = parts;
+        return `${d}/${m}/${y}`;
+      }
+
+      function vouchTypeName(id) {
+        const v = VOUCH_MAP[Number(id)];
+        return v ? v.name : 'Voucher';
+      }
+
+      /* =====================================================================
+       * 3. STORAGE & PREFERENCES
+       * ===================================================================== */
+      function lsGet(key, fallback) {
+        try {
+          const val = localStorage.getItem(key);
+          return val !== null ? val : fallback;
+        } catch {
+          return fallback;
+        }
+      }
+
+      function lsSet(key, val) {
+        try { localStorage.setItem(key, val); } catch {}
+      }
+
+      function ssGet(key) {
+        try {
+          const raw = sessionStorage.getItem(key);
+          return raw ? JSON.parse(raw) : null;
+        } catch {
+          return null;
+        }
+      }
+
+      function ssSet(key, obj) {
+        try {
+          if (obj === null) sessionStorage.removeItem(key);
+          else sessionStorage.setItem(key, JSON.stringify(obj));
+        } catch {}
+      }
+
+      /* =====================================================================
+       * 4. MOCK / PREVIEW DATABASE (mirrors exact PHP/MySQL schema)
+       * ===================================================================== */
+      function createSeedMockDb() {
+        return {
+          cmpmain: [
+            { cmpid: 101, cmpname: 'Shree Ganesh Traders', yearname: 'FY 2025-26', fystart: '2025-04-01', password: '1234' },
+            { cmpid: 102, cmpname: 'Shree Ganesh Traders', yearname: 'FY 2024-25', fystart: '2024-04-01', password: '1234' },
+            { cmpid: 201, cmpname: 'Bharat Steel Works', yearname: 'FY 2025-26', fystart: '2025-04-01', password: '1234' }
+          ],
+          accounts: [
+            { accid: 1, cmpid: 101, accname: 'Mahavir Hardware Store', cityname: 'Ahmedabad', address: 'Relief Road', description: 'Regular wholesale buyer' },
+            { accid: 2, cmpid: 101, accname: 'Kiran Electricals', cityname: 'Surat', address: 'Ring Road', description: 'Switchgear & wiring dealer' },
+            { accid: 3, cmpid: 101, accname: 'Patel Cement Depot', cityname: 'Vadodara', address: 'GIDC Makarpura', description: 'Bulk supplier — 30 day credit' },
+            { accid: 4, cmpid: 101, accname: 'Sunrise Paints & Co.', cityname: 'Rajkot', address: 'Yagnik Road', description: 'Enamel & emulsion distributor' },
+            { accid: 5, cmpid: 101, accname: 'Sharma Freight Logistics', cityname: 'Indore', address: 'Dewas Naka', description: 'Road transport & freight' },
+            { accid: 6, cmpid: 101, accname: 'Apex Pipes & Fittings', cityname: 'Jaipur', address: 'VKI Area', description: 'PVC & GI pipe supplier' },
+            { accid: 7, cmpid: 101, accname: 'HDFC Bank Current A/c', cityname: 'Ahmedabad', address: 'CG Road Branch', description: 'Primary current account' },
+            { accid: 8, cmpid: 101, accname: 'Cash in Hand', cityname: 'Ahmedabad', address: 'Head Office', description: 'Daily counter cash book' },
+
+            // FY 2024-25
+            { accid: 21, cmpid: 102, accname: 'Mahavir Hardware Store', cityname: 'Ahmedabad', address: 'Relief Road', description: 'Previous year ledger' },
+            { accid: 22, cmpid: 102, accname: 'Patel Cement Depot', cityname: 'Vadodara', address: 'GIDC Makarpura', description: 'Previous year supplier' },
+            { accid: 23, cmpid: 102, accname: 'Cash in Hand', cityname: 'Ahmedabad', address: 'Head Office', description: 'Counter cash' },
+
+            // Bharat Steel Works
+            { accid: 41, cmpid: 201, accname: 'National Builders Pvt Ltd', cityname: 'Mumbai', address: 'Andheri East', description: 'TMT bar project client' },
+            { accid: 42, cmpid: 201, accname: 'Jindal Rolling Mills', cityname: 'Pune', address: 'Chakan MIDC', description: 'Primary coil supplier' }
+          ],
+          transdetails: [
+            // cmpid 101 opening balances (isopening = 1)
+            { transid: 1, cmpid: 101, accid: 1, transdate: '2025-04-01', vouchno: 'OP-01', description: 'Opening Balance', amount: 48500, isopening: 1, vouchtype: 1 },
+            { transid: 2, cmpid: 101, accid: 2, transdate: '2025-04-01', vouchno: 'OP-02', description: 'Opening Balance', amount: 22750, isopening: 1, vouchtype: 1 },
+            { transid: 3, cmpid: 101, accid: 3, transdate: '2025-04-01', vouchno: 'OP-03', description: 'Opening Balance', amount: -65400, isopening: 1, vouchtype: 1 },
+            { transid: 4, cmpid: 101, accid: 4, transdate: '2025-04-01', vouchno: 'OP-04', description: 'Opening Balance', amount: 18200, isopening: 1, vouchtype: 1 },
+            { transid: 5, cmpid: 101, accid: 5, transdate: '2025-04-01', vouchno: 'OP-05', description: 'Opening Balance', amount: -14800, isopening: 1, vouchtype: 1 },
+            { transid: 6, cmpid: 101, accid: 6, transdate: '2025-04-01', vouchno: 'OP-06', description: 'Opening Balance', amount: -32000, isopening: 1, vouchtype: 1 },
+            { transid: 7, cmpid: 101, accid: 7, transdate: '2025-04-01', vouchno: 'OP-07', description: 'Opening Balance', amount: 245000, isopening: 1, vouchtype: 1 },
+            { transid: 8, cmpid: 101, accid: 8, transdate: '2025-04-01', vouchno: 'OP-08', description: 'Opening Balance', amount: 38400, isopening: 1, vouchtype: 1 },
+
+            // cmpid 101 transactions
+            { transid: 101, cmpid: 101, accid: 1, transdate: '2025-04-06', vouchno: 'SL-101', description: 'Inv #101 Brass fittings & locks', amount: 86450, isopening: 0, vouchtype: 4 },
+            { transid: 102, cmpid: 101, accid: 1, transdate: '2025-04-14', vouchno: 'BK-204', description: 'NEFT received against Inv #101', amount: -50000, isopening: 0, vouchtype: 3 },
+            { transid: 103, cmpid: 101, accid: 1, transdate: '2025-04-28', vouchno: 'SL-118', description: 'Inv #118 Door hinges & fasteners', amount: 38506, isopening: 0, vouchtype: 4 },
+            { transid: 104, cmpid: 101, accid: 2, transdate: '2025-04-09', vouchno: 'SL-104', description: 'Inv #104 LED panels & MCB boxes', amount: 54000, isopening: 0, vouchtype: 4 },
+            { transid: 105, cmpid: 101, accid: 2, transdate: '2025-04-21', vouchno: 'CS-309', description: 'Cash received on account', amount: -20000, isopening: 0, vouchtype: 2 },
+            { transid: 106, cmpid: 101, accid: 3, transdate: '2025-04-08', vouchno: 'PR-401', description: 'Bill #401 OPC 53 grade cement (200 bags)', amount: -76000, isopening: 0, vouchtype: 5 },
+            { transid: 107, cmpid: 101, accid: 3, transdate: '2025-04-20', vouchno: 'BK-211', description: 'RTGS part payment to supplier', amount: 40000, isopening: 0, vouchtype: 3 },
+            { transid: 108, cmpid: 101, accid: 4, transdate: '2025-04-16', vouchno: 'SL-112', description: 'Inv #112 Exterior primer drums', amount: 31800, isopening: 0, vouchtype: 4 },
+            { transid: 109, cmpid: 101, accid: 5, transdate: '2025-04-12', vouchno: 'PR-408', description: 'LR #8841 Ahmedabad-Indore freight', amount: -19500, isopening: 0, vouchtype: 5 },
+            { transid: 110, cmpid: 101, accid: 5, transdate: '2025-04-18', vouchno: 'CS-314', description: 'Diesel advance adjusted', amount: 5000, isopening: 0, vouchtype: 1 },
+            { transid: 111, cmpid: 101, accid: 6, transdate: '2025-04-25', vouchno: 'PR-419', description: 'Bill #419 CPVC pipes bundle', amount: -44250, isopening: 0, vouchtype: 5 },
+
+            // cmpid 102
+            { transid: 201, cmpid: 102, accid: 21, transdate: '2024-04-01', vouchno: 'OP-01', description: 'Opening Balance', amount: 31200, isopening: 1, vouchtype: 1 },
+            { transid: 202, cmpid: 102, accid: 21, transdate: '2024-07-15', vouchno: 'SL-045', description: 'Inv #045 Hardware lot', amount: 17300, isopening: 0, vouchtype: 4 },
+            { transid: 203, cmpid: 102, accid: 22, transdate: '2024-04-01', vouchno: 'OP-02', description: 'Opening Balance', amount: -65400, isopening: 1, vouchtype: 1 },
+            { transid: 204, cmpid: 102, accid: 23, transdate: '2024-04-01', vouchno: 'OP-03', description: 'Opening Balance', amount: 21500, isopening: 1, vouchtype: 1 },
+
+            // cmpid 201
+            { transid: 301, cmpid: 201, accid: 41, transdate: '2025-04-01', vouchno: 'OP-01', description: 'Opening Balance', amount: 145000, isopening: 1, vouchtype: 1 },
+            { transid: 302, cmpid: 201, accid: 41, transdate: '2025-04-19', vouchno: 'SL-019', description: 'TMT Fe-550D 12mm supply', amount: 320000, isopening: 0, vouchtype: 4 },
+            { transid: 303, cmpid: 201, accid: 42, transdate: '2025-04-01', vouchno: 'OP-02', description: 'Opening Balance', amount: -280000, isopening: 1, vouchtype: 1 }
+          ]
+        };
+      }
+
+      function getMockDb() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEYS.mockDb);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.cmpmain) && Array.isArray(parsed.accounts) && Array.isArray(parsed.transdetails)) {
+              return parsed;
+            }
+          }
+        } catch {}
+        const seeded = createSeedMockDb();
+        saveMockDb(seeded);
+        return seeded;
+      }
+
+      function saveMockDb(db) {
+        lsSet(STORAGE_KEYS.mockDb, JSON.stringify(db));
+      }
+
+      function nextId(arr, key) {
+        return arr.reduce((m, row) => Math.max(m, Number(row[key]) || 0), 0) + 1;
+      }
+
+      function computeAccountBalances(db, cmpid) {
+        const map = new Map();
+        db.transdetails
+          .filter((t) => Number(t.cmpid) === Number(cmpid))
+          .forEach((t) => {
+            const id = Number(t.accid);
+            map.set(id, (map.get(id) || 0) + num(t.amount));
+          });
+        return map;
+      }
+
+      const MOCK_API = {
+        async call(action, params = {}, body = null) {
+          await new Promise((r) => setTimeout(r, 120));
+          const db = getMockDb();
+
+          if (action === 'company_login') {
+            const cmpname = String(body?.cmpname || '').trim().toLowerCase();
+            const password = String(body?.password || '');
+            const matches = db.cmpmain.filter(
+              (c) => c.cmpname.toLowerCase() === cmpname && c.password === password
+            );
+            if (!matches.length) {
+              throw new Error('Invalid company name or password. In Preview Mode try "Shree Ganesh Traders" / "1234".');
+            }
+            return {
+              success: true,
+              cmpname: matches[0].cmpname,
+              years: matches.map((m) => ({
+                cmpid: m.cmpid,
+                cmpname: m.cmpname,
+                yearname: m.yearname,
+                fystart: m.fystart
+              }))
+            };
+          }
+
+          const cmpid = Number(params.cmpid ?? body?.cmpid);
+          const company = db.cmpmain.find((c) => Number(c.cmpid) === cmpid);
+          if (!company) throw new Error('Invalid company session.');
+
+          if (action === 'list') {
+            const q = String(params.accname || '').trim().toLowerCase();
+            const rows = db.accounts
+              .filter((a) => Number(a.cmpid) === cmpid && (!q || a.accname.toLowerCase().includes(q)))
+              .sort((a, b) => a.accname.localeCompare(b.accname))
+              .map((a) => {
+                const op = db.transdetails.find(
+                  (t) => Number(t.cmpid) === cmpid && Number(t.accid) === Number(a.accid) && Number(t.isopening) === 1
+                );
+                return {
+                  accid: a.accid,
+                  accname: a.accname,
+                  cityname: a.cityname || '',
+                  description: a.description || '',
+                  opening_amount: op ? num(op.amount) : 0
+                };
+              });
+            return { data: rows };
+          }
+
+          if (action === 'get') {
+            const accid = Number(params.accid);
+            const acc = db.accounts.find((a) => Number(a.cmpid) === cmpid && Number(a.accid) === accid);
+            if (!acc) throw new Error('Account not found.');
+            const op = db.transdetails.find(
+              (t) => Number(t.cmpid) === cmpid && Number(t.accid) === accid && Number(t.isopening) === 1
+            );
+            const signed = op ? num(op.amount) : 0;
+            return {
+              accid: acc.accid,
+              accname: acc.accname,
+              cityname: acc.cityname || '',
+              description: acc.description || '',
+              amount: Math.abs(signed),
+              drcr: signed < 0 ? 'Cr' : 'Dr'
+            };
+          }
+
+          if (action === 'save') {
+            const mode = body.mode === 'edit' ? 'edit' : 'add';
+            const accname = String(body.accname || '').trim();
+            if (!accname) throw new Error('Account name is required.');
+            const cityname = String(body.cityname || '').trim();
+            const description = String(body.description || '').trim();
+            const rawAmt = Math.abs(num(body.amount));
+            const drcr = body.drcr === 'Cr' ? 'Cr' : 'Dr';
+            const signed = rawAmt === 0 ? 0 : (drcr === 'Cr' ? -rawAmt : rawAmt);
+
+            let accid = Number(body.accid || 0);
+            if (mode === 'add') {
+              accid = nextId(db.accounts, 'accid');
+              db.accounts.push({ accid, cmpid, accname, address: '', cityname, description });
+              if (signed !== 0) {
+                db.transdetails.push({
+                  transid: nextId(db.transdetails, 'transid'),
+                  cmpid,
+                  accid,
+                  transdate: company.fystart,
+                  vouchno: 'OP-' + accid,
+                  description: 'Opening Balance',
+                  amount: signed,
+                  isopening: 1,
+                  vouchtype: 1
+                });
+              }
+            } else {
+              const acc = db.accounts.find((a) => Number(a.cmpid) === cmpid && Number(a.accid) === accid);
+              if (!acc) throw new Error('Account not found.');
+              acc.accname = accname;
+              acc.cityname = cityname;
+              acc.description = description;
+              const op = db.transdetails.find(
+                (t) => Number(t.cmpid) === cmpid && Number(t.accid) === accid && Number(t.isopening) === 1
+              );
+              if (op) {
+                op.amount = signed;
+                if (signed === 0) {
+                  db.transdetails = db.transdetails.filter((t) => t.transid !== op.transid);
+                }
+              } else if (signed !== 0) {
+                db.transdetails.push({
+                  transid: nextId(db.transdetails, 'transid'),
+                  cmpid,
+                  accid,
+                  transdate: company.fystart,
+                  vouchno: 'OP-' + accid,
+                  description: 'Opening Balance',
+                  amount: signed,
+                  isopening: 1,
+                  vouchtype: 1
+                });
+              }
+            }
+            saveMockDb(db);
+            return { success: true, accid };
+          }
+
+          if (action === 'delete') {
+            const accid = Number(body.accid);
+            db.accounts = db.accounts.filter((a) => !(Number(a.cmpid) === cmpid && Number(a.accid) === accid));
+            db.transdetails = db.transdetails.filter((t) => !(Number(t.cmpid) === cmpid && Number(t.accid) === accid));
+            saveMockDb(db);
+            return { success: true };
+          }
+
+          if (action === 'save_voucher') {
+            const accid = Number(body.accid);
+            const transdate = String(body.transdate || '');
+            const vouchtype = Number(body.vouchtype || 1);
+            let amount = num(body.amount);
+            if (!accid) throw new Error('Please select an account.');
+            if (!transdate || transdate < company.fystart) {
+              throw new Error(`Voucher date cannot be earlier than financial year start (${formatDate(company.fystart)}).`);
+            }
+            if (Math.abs(amount) < 0.005) throw new Error('Enter a valid non-zero amount.');
+            if (vouchtype === 4) amount = Math.abs(amount);
+            if (vouchtype === 5) amount = -Math.abs(amount);
+
+            const transid = nextId(db.transdetails, 'transid');
+            db.transdetails.push({
+              transid,
+              cmpid,
+              accid,
+              transdate,
+              vouchno: String(body.vouchno || `${VOUCH_MAP[vouchtype]?.short.toUpperCase() || 'VC'}-${transid}`).trim(),
+              description: String(body.description || '').trim(),
+              amount,
+              isopening: 0,
+              vouchtype
+            });
+            saveMockDb(db);
+            return { success: true, transid };
+          }
+
+          if (action === 'get_voucher') {
+            const accid = Number(params.accid);
+            const transid = Number(params.transid);
+            const row = db.transdetails.find(
+              (t) => Number(t.cmpid) === cmpid && Number(t.accid) === accid && Number(t.transid) === transid
+            );
+            if (!row) throw new Error('Voucher not found.');
+            return { ...row };
+          }
+
+          if (action === 'update_voucher') {
+            const accid = Number(body.accid);
+            const transid = Number(body.transid);
+            const transdate = String(body.transdate || '');
+            const vouchtype = Number(body.vouchtype || 1);
+            let amount = num(body.amount);
+            const row = db.transdetails.find(
+              (t) => Number(t.cmpid) === cmpid && Number(t.accid) === accid && Number(t.transid) === transid
+            );
+            if (!row) throw new Error('Voucher not found.');
+            if (Number(row.isopening) === 1) throw new Error('Opening balance entries are locked and must be edited from Accounts.');
+            if (!transdate || transdate < company.fystart) {
+              throw new Error(`Voucher date cannot be earlier than financial year start (${formatDate(company.fystart)}).`);
+            }
+            if (Math.abs(amount) < 0.005) throw new Error('Enter a valid non-zero amount.');
+            if (vouchtype === 4) amount = Math.abs(amount);
+            if (vouchtype === 5) amount = -Math.abs(amount);
+
+            row.transdate = transdate;
+            row.vouchtype = vouchtype;
+            row.vouchno = String(body.vouchno || row.vouchno || '').trim();
+            row.description = String(body.description || '').trim();
+            row.amount = amount;
+            saveMockDb(db);
+            return { success: true };
+          }
+
+          if (action === 'delete_voucher') {
+            const accid = Number(body.accid);
+            const transid = Number(body.transid);
+            const row = db.transdetails.find(
+              (t) => Number(t.cmpid) === cmpid && Number(t.accid) === accid && Number(t.transid) === transid
+            );
+            if (!row) throw new Error('Voucher not found.');
+            if (Number(row.isopening) === 1) throw new Error('Opening balance entries are locked.');
+            db.transdetails = db.transdetails.filter((t) => !(Number(t.cmpid) === cmpid && Number(t.transid) === transid));
+            saveMockDb(db);
+            return { success: true };
+          }
+
+          if (action === 'report_ledger') {
+            const accid = Number(params.accid);
+            const entries = db.transdetails
+              .filter((t) => Number(t.cmpid) === cmpid && Number(t.accid) === accid)
+              .sort((a, b) => {
+                if (Number(a.isopening) !== Number(b.isopening)) return Number(b.isopening) - Number(a.isopening);
+                if (a.transdate !== b.transdate) return a.transdate.localeCompare(b.transdate);
+                return Number(a.transid) - Number(b.transid);
+              })
+              .map((t) => ({
+                transid: t.transid,
+                isopening: Number(t.isopening) === 1 ? 1 : 0,
+                transdate: t.transdate,
+                vouchno: t.vouchno || '',
+                vouchtype: Number(t.vouchtype || 1),
+                description: t.description || '',
+                amount: num(t.amount)
+              }));
+            const closing_balance = entries.reduce((sum, e) => sum + num(e.amount), 0);
+            return { closing_balance, entries };
+          }
+
+          if (action === 'report_receivable' || action === 'report_payables') {
+            const balances = computeAccountBalances(db, cmpid);
+            const isRec = action === 'report_receivable';
+            const data = db.accounts
+              .filter((a) => Number(a.cmpid) === cmpid)
+              .map((a) => ({
+                accid: a.accid,
+                accname: a.accname,
+                cityname: a.cityname || '',
+                balance: num(balances.get(Number(a.accid)) || 0)
+              }))
+              .filter((row) => isRec ? row.balance > 0.004 : row.balance < -0.004)
+              .sort((a, b) => Math.abs(b.balance) - Math.abs(a.balance));
+            return { data };
+          }
+
+          throw new Error(`Unknown action: ${action}`);
+        }
+      };
+
+      /* =====================================================================
+       * 5. LIVE API CLIENT (falls back cleanly with clear error messages)
+       * ===================================================================== */
+      let authToken = null; // In-memory only for Bearer auth if live api.php returns one
+
+      async function apiRequest(action, { method = 'GET', params = {}, body = null } = {}) {
+        if (state.mode === 'preview') {
+          return MOCK_API.call(action, params, body);
+        }
+
+        const base = (state.apiUrl || DEFAULT_API_URL).trim();
+        const url = new URL(base);
+        url.searchParams.set('action', action);
+        Object.entries(params).forEach(([k, v]) => {
+          if (v !== undefined && v !== null) url.searchParams.set(k, String(v));
+        });
+
+        const headers = { 'Accept': 'application/json' };
+        if (body !== null) headers['Content-Type'] = 'application/json';
+        if (authToken) headers['Authorization'] = `Bearer ${authToken}`;
+
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 15000);
+
+        let res;
+        try {
+          res = await fetch(url.toString(), {
+            method,
+            headers,
+            body: body !== null ? JSON.stringify(body) : undefined,
+            signal: controller.signal
+          });
+        } catch (err) {
+          clearTimeout(timer);
+          if (err && err.name === 'AbortError') {
+            throw new Error('Server request timed out. Please check your internet connection.');
+          }
+          throw new Error('Could not reach live API. Verify CORS and HTTPS on ' + base + ' or switch to Preview Mode.');
+        }
+        clearTimeout(timer);
+
+        const text = await res.text();
+        let data = {};
+        try {
+          data = text ? JSON.parse(text) : {};
+        } catch {
+          throw new Error(`Invalid response from server (HTTP ${res.status}).`);
+        }
+
+        if (!res.ok || data?.success === false || data?.status === 'error' || (data?.error && !data?.data)) {
+          throw new Error(data?.message || data?.error || `Request failed (HTTP ${res.status}).`);
+        }
+        return data;
+      }
+
+      /* Normalize company_login response for maximum compatibility */
+      function normalizeLoginYears(resp, fallbackName) {
+        if (resp?.token) authToken = String(resp.token);
+        const rawList = Array.isArray(resp) ? resp
+          : Array.isArray(resp?.years) ? resp.years
+          : Array.isArray(resp?.data) ? resp.data
+          : Array.isArray(resp?.companies) ? resp.companies
+          : [];
+        return rawList.map((y) => ({
+          cmpid: Number(y.cmpid),
+          cmpname: String(y.cmpname || resp?.cmpname || fallbackName || ''),
+          yearname: String(y.yearname || ''),
+          fystart: String(y.fystart || '').slice(0, 10)
+        })).filter((y) => y.cmpid);
+      }
+
+      /* =====================================================================
+       * 6. APP STATE
+       * ===================================================================== */
+      const savedSession = ssGet(STORAGE_KEYS.session);
+      const state = {
+        theme: lsGet(STORAGE_KEYS.theme, window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'),
+        font: lsGet(STORAGE_KEYS.font, 'M'),
+        mode: lsGet(STORAGE_KEYS.mode, 'preview'),
+        apiUrl: lsGet(STORAGE_KEYS.apiUrl, DEFAULT_API_URL),
+        runningBal: lsGet(STORAGE_KEYS.runningBal, '1') === '1',
+
+        // Session persisted in sessionStorage
+        cmpid: savedSession?.cmpid || null,
+        cmpname: savedSession?.cmpname || '',
+        yearname: savedSession?.yearname || '',
+        fystart: savedSession?.fystart || '',
+        availableYears: Array.isArray(savedSession?.availableYears) ? savedSession.availableYears : [],
+        page: savedSession?.currentPage || 'login',
+        selectedLedgerAccId: savedSession?.selectedLedgerAccId || null,
+
+        // Ephemeral UI state
+        pageStack: [],
+        loginBusy: false,
+        loginError: '',
+        showPass: false,
+
+        accounts: [],
+        accountsSearch: '',
+        accountsLoading: false,
+        accountsError: '',
+
+        kpiReceivable: null,
+        kpiPayable: null,
+        kpiLoadedFor: null,
+
+        // Add Voucher state
+        avAccountId: '',
+        avDate: '',
+        avVouchType: 4,
+        avVouchNo: '',
+        avAmount: '',
+        avDrCr: 'Dr',
+        avDesc: '',
+        avError: '',
+        avBusy: false,
+
+        // Ledger state
+        ledgerEntries: [],
+        ledgerClosing: 0,
+        ledgerLoading: false,
+        ledgerError: '',
+        selectedTransId: null,
+
+        // Receivable / Payables state
+        recRows: [],
+        recSearch: '',
+        recLoading: false,
+        recError: '',
+        payRows: [],
+        paySearch: '',
+        payLoading: false,
+        payError: '',
+
+        // Active modal stack
+        modals: []
+      };
+
+      function applyPreferences() {
+        document.documentElement.classList.toggle('dark', state.theme === 'dark');
+        document.documentElement.setAttribute('data-font', ['S', 'M', 'L', 'XL'].includes(state.font) ? state.font : 'M');
+        lsSet(STORAGE_KEYS.theme, state.theme);
+        lsSet(STORAGE_KEYS.font, state.font);
+        lsSet(STORAGE_KEYS.mode, state.mode);
+        lsSet(STORAGE_KEYS.apiUrl, state.apiUrl);
+        lsSet(STORAGE_KEYS.runningBal, state.runningBal ? '1' : '0');
+      }
+
+      function persistSession() {
+        if (!state.cmpname && !state.cmpid) {
+          ssSet(STORAGE_KEYS.session, null);
+          return;
+        }
+        ssSet(STORAGE_KEYS.session, {
+          cmpid: state.cmpid,
+          cmpname: state.cmpname,
+          yearname: state.yearname,
+          fystart: state.fystart,
+          availableYears: state.availableYears,
+          currentPage: state.page,
+          selectedLedgerAccId: state.selectedLedgerAccId
+        });
+      }
+
+      function navigate(page, { resetStack = false, pushHistory = true } = {}) {
+        if (resetStack) state.pageStack = [];
+        else if (pushHistory && state.page !== page && state.page !== 'login') {
+          state.pageStack.push(state.page);
+        }
+        state.page = page;
+        persistSession();
+        render();
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        onPageEnter(page);
+      }
+
+      function goBack() {
+        // Close topmost modal/dialog first!
+        if (state.modals.length > 0) {
+          closeTopModal();
+          return;
+        }
+        if (state.pageStack.length > 0) {
+          const prev = state.pageStack.pop();
+          state.page = prev;
+          persistSession();
+          render();
+          onPageEnter(prev);
+          return;
+        }
+        // Smart parent fallback after reload when pageStack is empty
+        const parentMap = {
+          years: 'login',
+          menu: state.availableYears.length > 1 ? 'years' : 'login',
+          addVoucher: 'menu',
+          accounts: 'menu',
+          reports: 'menu',
+          ledger: 'reports',
+          receivable: 'reports',
+          payables: 'reports'
+        };
+        const target = parentMap[state.page] || 'menu';
+        if (target === 'login') {
+          doLogout();
+          return;
+        }
+        state.page = target;
+        persistSession();
+        render();
+        onPageEnter(target);
+      }
+
+      function doLogout() {
+        authToken = null;
+        state.cmpid = null;
+        state.cmpname = '';
+        state.yearname = '';
+        state.fystart = '';
+        state.availableYears = [];
+        state.selectedLedgerAccId = null;
+        state.accounts = [];
+        state.kpiLoadedFor = null;
+        state.pageStack = [];
+        state.modals = [];
+        state.page = 'login';
+        persistSession();
+        render();
+      }
+
+      /* =====================================================================
+       * 7. TOASTS & MODAL SYSTEM
+       * ===================================================================== */
+      function toast(msg, type = 'info') {
+        const host = document.getElementById('toast-root');
+        const el = document.createElement('div');
+        el.className = `toast ${type}`;
+        const ic = type === 'success' ? 'check' : type === 'error' ? 'alertCircle' : 'alertCircle';
+        el.innerHTML = `${icon(ic, 18)}<span>${esc(msg)}</span>`;
+        host.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transform = 'translateY(-8px)';
+          el.style.transition = 'all 180ms ease';
+          setTimeout(() => el.remove(), 200);
+        }, 3200);
+      }
+
+      function openModal(config) {
+        state.modals.push(config);
+        renderModals();
+        renderFab();
+      }
+
+      function closeTopModal() {
+        if (!state.modals.length) return;
+        const m = state.modals.pop();
+        if (m && typeof m.onClose === 'function') m.onClose();
+        renderModals();
+        renderFab();
+      }
+
+      function confirmDialog({ title, message, confirmLabel = 'Confirm', danger = false, onConfirm }) {
+        openModal({
+          id: 'confirm',
+          title,
+          body: `<p style="margin:0;color:var(--text-2);line-height:1.55;">${esc(message)}</p>`,
+          footer: `
+            <button type="button" class="btn btn-secondary" data-modal-close>Cancel</button>
+            <button type="button" class="btn ${danger ? 'btn-danger' : 'btn-primary'}" id="confirmOkBtn">${esc(confirmLabel)}</button>
+          `,
+          onMount: (root) => {
+            root.querySelector('#confirmOkBtn')?.addEventListener('click', async () => {
+              closeTopModal();
+              await onConfirm();
+            });
+          }
+        });
+      }
+
+      /* =====================================================================
+       * 8. DATA LOADERS
+       * ===================================================================== */
+      async function loadAccounts(search = '') {
+        if (!state.cmpid) return;
+        state.accountsLoading = true;
+        state.accountsError = '';
+        if (state.page === 'accounts') renderAccountsListOnly();
+        try {
+          const resp = await apiRequest('list', {
+            method: 'GET',
+            params: { cmpid: state.cmpid, accname: search }
+          });
+          const rows = Array.isArray(resp?.data) ? resp.data : (Array.isArray(resp) ? resp : []);
+          state.accounts = rows.map((r) => ({
+            accid: Number(r.accid),
+            accname: String(r.accname || ''),
+            cityname: String(r.cityname || ''),
+            description: String(r.description || ''),
+            opening_amount: num(r.opening_amount)
+          }));
+        } catch (err) {
+          state.accountsError = err.message || 'Failed to load accounts.';
+        } finally {
+          state.accountsLoading = false;
+          if (state.page === 'accounts') renderAccountsListOnly();
+          else if (state.page === 'addVoucher' || state.page === 'ledger') render();
+        }
+      }
+
+      async function loadMenuKpis() {
+        if (!state.cmpid) return;
+        try {
+          const [rec, pay] = await Promise.all([
+            apiRequest('report_receivable', { params: { cmpid: state.cmpid } }),
+            apiRequest('report_payables', { params: { cmpid: state.cmpid } })
+          ]);
+          const recList = Array.isArray(rec?.data) ? rec.data : [];
+          const payList = Array.isArray(pay?.data) ? pay.data : [];
+          state.kpiReceivable = recList.reduce((s, r) => s + Math.abs(num(r.balance ?? r.closing_balance ?? r.amount)), 0);
+          state.kpiPayable = payList.reduce((s, r) => s + Math.abs(num(r.balance ?? r.closing_balance ?? r.amount)), 0);
+          state.kpiLoadedFor = state.cmpid;
+          if (state.page === 'menu') render();
+        } catch {
+          // Silent KPI fail so Menu remains usable
+        }
+      }
+
+      async function loadLedger(accid) {
+        if (!state.cmpid || !accid) {
+          state.ledgerEntries = [];
+          state.ledgerClosing = 0;
+          return;
+        }
+        state.ledgerLoading = true;
+        state.ledgerError = '';
+        state.selectedTransId = null;
+        if (state.page === 'ledger') render();
+        try {
+          const resp = await apiRequest('report_ledger', {
+            params: { cmpid: state.cmpid, accid }
+          });
+          const entries = Array.isArray(resp?.entries) ? resp.entries : [];
+          state.ledgerEntries = entries.map((e) => ({
+            transid: Number(e.transid),
+            isopening: Number(e.isopening) === 1 ? 1 : 0,
+            transdate: String(e.transdate || '').slice(0, 10),
+            vouchno: String(e.vouchno || ''),
+            vouchtype: Number(e.vouchtype || 1),
+            description: String(e.description || ''),
+            amount: num(e.amount)
+          }));
+          const computed = state.ledgerEntries.reduce((s, e) => s + e.amount, 0);
+          state.ledgerClosing = resp?.closing_balance !== undefined ? num(resp.closing_balance) : computed;
+        } catch (err) {
+          state.ledgerError = err.message || 'Failed to load account ledger.';
+        } finally {
+          state.ledgerLoading = false;
+          if (state.page === 'ledger') render();
+        }
+      }
+
+      async function loadReceivables() {
+        if (!state.cmpid) return;
+        state.recLoading = true;
+        state.recError = '';
+        if (state.page === 'receivable') render();
+        try {
+          const resp = await apiRequest('report_receivable', { params: { cmpid: state.cmpid } });
+          const raw = Array.isArray(resp?.data) ? resp.data : [];
+          state.recRows = raw.map((r) => ({
+            accid: Number(r.accid),
+            accname: String(r.accname || ''),
+            cityname: String(r.cityname || ''),
+            balance: Math.abs(num(r.balance ?? r.closing_balance ?? r.amount))
+          }));
+        } catch (err) {
+          state.recError = err.message || 'Failed to load receivables.';
+        } finally {
+          state.recLoading = false;
+          if (state.page === 'receivable') render();
+        }
+      }
+
+      async function loadPayables() {
+        if (!state.cmpid) return;
+        state.payLoading = true;
+        state.payError = '';
+        if (state.page === 'payables') render();
+        try {
+          const resp = await apiRequest('report_payables', { params: { cmpid: state.cmpid } });
+          const raw = Array.isArray(resp?.data) ? resp.data : [];
+          state.payRows = raw.map((r) => ({
+            accid: Number(r.accid),
+            accname: String(r.accname || ''),
+            cityname: String(r.cityname || ''),
+            balance: Math.abs(num(r.balance ?? r.closing_balance ?? r.amount))
+          }));
+        } catch (err) {
+          state.payError = err.message || 'Failed to load payables.';
+        } finally {
+          state.payLoading = false;
+          if (state.page === 'payables') render();
+        }
+      }
+
+      function onPageEnter(page) {
+        if (page === 'menu') {
+          loadMenuKpis();
+        } else if (page === 'addVoucher') {
+          if (!state.avDate || state.avDate < state.fystart) {
+            state.avDate = defaultVoucherDate(state.fystart);
+          }
+          state.avError = '';
+          loadAccounts('');
+        } else if (page === 'accounts') {
+          loadAccounts(state.accountsSearch);
+        } else if (page === 'ledger') {
+          loadAccounts('').then(() => {
+            if (!state.selectedLedgerAccId && state.accounts.length > 0) {
+              state.selectedLedgerAccId = state.accounts[0].accid;
+              persistSession();
+            }
+            if (state.selectedLedgerAccId) {
+              loadLedger(state.selectedLedgerAccId);
+            } else {
+              render();
+            }
+          });
+        } else if (page === 'receivable') {
+          loadReceivables();
+        } else if (page === 'payables') {
+          loadPayables();
+        }
+      }
+
+      /* =====================================================================
+       * 9. A4 PDF EXPORTS (jsPDF + jsPDF-AutoTable)
+       * ===================================================================== */
+      function ensureJsPdf() {
+        if (!window.jspdf || !window.jspdf.jsPDF) {
+          toast('PDF library is still loading or blocked. Please check your connection and try again.', 'error');
+          return null;
+        }
+        return window.jspdf.jsPDF;
+      }
+
+      function exportLedgerPDF() {
+        const jsPDF = ensureJsPdf();
+        if (!jsPDF) return;
+        const acc = state.accounts.find((a) => Number(a.accid) === Number(state.selectedLedgerAccId));
+        if (!acc) {
+          toast('Select an account first to export its ledger.', 'error');
+          return;
+        }
+
+        const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+        const pageW = doc.internal.pageSize.getWidth();
+
+        // Header block
+        doc.setFillColor(29, 78, 216);
+        doc.rect(0, 0, pageW, 24, 'F');
+        doc.setTextColor(255, 255, 255);
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(15);
+        doc.text(state.cmpname || 'Hind Acc 10.0', 14, 11);
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(9.5);
+        doc.text(`Account Ledger Statement  |  ${state.yearname || ''}  |  FY Start: ${formatDate(state.fystart)}`, 14, 18);
+
+        // Account details strip
+        doc.setTextColor(15, 23, 42);
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(11.5);
+        doc.text(acc.accname, 14, 34);
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(9);
+        doc.setTextColor(71, 85, 105);
+        const subParts = [];
+        if (acc.cityname) subParts.push(acc.cityname);
+        if (acc.description) subParts.push(acc.description);
+        doc.text(subParts.join(' · ') || 'General Ledger Account', 14, 39.5);
+        doc.text(`Printed: ${formatDate(todayISO())}`, pageW - 14, 34, { align: 'right' });
+
+        // Build rows
+        let running = 0;
+        const head = state.runningBal
+          ? [['Date', 'Type', 'Description', 'Amount (Dr/Cr)', 'Running Balance']]
+          : [['Date', 'Type', 'Description', 'Amount (Dr/Cr)']];
+
+        const body = state.ledgerEntries.map((e) => {
+          running += e.amount;
+          const typeLabel = e.isopening === 1 ? 'Opening' : vouchTypeName(e.vouchtype);
+          const desc = e.description || (e.isopening === 1 ? 'Opening Balance' : '—');
+          const amtText = formatINR(e.amount, true);
+          const row = [formatDate(e.transdate), typeLabel, desc, amtText];
+          if (state.runningBal) row.push(formatINR(running, true));
+          return row;
+        });
+
+        const colStyles = state.runningBal
+          ? {
+              0: { cellWidth: 23 },
+              1: { cellWidth: 23 },
+              2: { cellWidth: 'auto' },
+              3: { cellWidth: 36, halign: 'right' },
+              4: { cellWidth: 38, halign: 'right' }
+            }
+          : {
+              0: { cellWidth: 24 },
+              1: { cellWidth: 26 },
+              2: { cellWidth: 'auto' },
+              3: { cellWidth: 42, halign: 'right' }
+            };
+
+        doc.autoTable({
+          startY: 45,
+          head,
+          body: body.length ? body : [['—', '—', 'No entries found for this account.', '0.00 Dr', ...(state.runningBal ? ['0.00 Dr'] : [])]],
+          theme: 'grid',
+          styles: {
+            font: 'helvetica',
+            fontSize: 8.5,
+            cellPadding: 2.8,
+            textColor: [15, 23, 42],
+            lineColor: [226, 232, 240],
+            lineWidth: 0.2
+          },
+          headStyles: {
+            fillColor: [241, 245, 249],
+            textColor: [30, 41, 59],
+            fontStyle: 'bold'
+          },
+          columnStyles: colStyles,
+          didParseCell: (data) => {
+            if (data.section === 'body' && data.column.index === 3) {
+              const txt = String(data.cell.raw || '');
+              if (txt.endsWith('Dr')) data.cell.styles.textColor = [29, 78, 216];
+              else if (txt.endsWith('Cr')) data.cell.styles.textColor = [190, 18, 60];
+            }
+            if (data.section === 'body' && state.runningBal && data.column.index === 4) {
+              const txt = String(data.cell.raw || '');
+              if (txt.endsWith('Dr')) data.cell.styles.textColor = [29, 78, 216];
+              else if (txt.endsWith('Cr')) data.cell.styles.textColor = [190, 18, 60];
+            }
+          },
+          margin: { left: 14, right: 14, bottom: 24 }
+        });
+
+        const finalY = doc.lastAutoTable.finalY + 7;
+        const closingIsCr = state.ledgerClosing < -0.004;
+        doc.setFillColor(closingIsCr ? 255 : 219, closingIsCr ? 228 : 234, closingIsCr ? 230 : 254);
+        doc.setDrawColor(closingIsCr ? 254 : 191, closingIsCr ? 205 : 219, closingIsCr ? 211 : 254);
+        doc.roundedRect(14, finalY, pageW - 28, 12, 2, 2, 'FD');
+        doc.setTextColor(closingIsCr ? 190 : 30, closingIsCr ? 18 : 64, closingIsCr ? 60 : 175);
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(10.5);
+        doc.text('Closing Balance', 18, finalY + 7.5);
+        doc.text(formatINR(state.ledgerClosing, true), pageW - 18, finalY + 7.5, { align: 'right' });
+
+        // Footer page numbers
+        const totalPages = doc.internal.getNumberOfPages();
+        for (let i = 1; i <= totalPages; i++) {
+          doc.setPage(i);
+          doc.setFont('helvetica', 'normal');
+          doc.setFontSize(8);
+          doc.setTextColor(148, 163, 184);
+          doc.text(`Generated by Hind Acc 10.0  ·  Page ${i} of ${totalPages}`, pageW / 2, 290, { align: 'center' });
+        }
+
+        const safeName = acc.accname.replace(/[^a-z0-9]+/gi, '_').replace(/^_|_$/g, '');
+        doc.save(`Ledger_${safeName || 'Account'}_${state.yearname.replace(/\s+/g, '') || 'FY'}.pdf`);
+        toast('A4 Ledger PDF downloaded.', 'success');
+      }
+
+      function exportSummaryReportPDF(kind) {
+        const jsPDF = ensureJsPdf();
+        if (!jsPDF) return;
+        const isRec = kind === 'receivable';
+        const rows = isRec ? state.recRows : state.payRows;
+        const title = isRec ? 'Receivable Summary (Dr)' : 'Payables Summary (Cr)';
+        const total = rows.reduce((s, r) => s + r.balance, 0);
+
+        const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+        const pageW = doc.internal.pageSize.getWidth();
+        doc.setFillColor(isRec ? 29 : 190, isRec ? 78 : 18, isRec ? 216 : 60);
+        doc.rect(0, 0, pageW, 24, 'F');
+        doc.setTextColor(255, 255, 255);
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(15);
+        doc.text(state.cmpname || 'Hind Acc 10.0', 14, 11);
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(9.5);
+        doc.text(`${title}  |  ${state.yearname || ''}  |  Printed: ${formatDate(todayISO())}`, 14, 18);
+
+        doc.autoTable({
+          startY: 32,
+          head: [['#', 'Account Name', 'City', `Balance (${isRec ? 'Dr' : 'Cr'})`]],
+          body: rows.map((r, i) => [i + 1, r.accname, r.cityname || '—', `${formatINR(r.balance)} ${isRec ? 'Dr' : 'Cr'}`]),
+          theme: 'grid',
+          styles: { font: 'helvetica', fontSize: 9, cellPadding: 3 },
+          headStyles: { fillColor: [241, 245, 249], textColor: [30, 41, 59], fontStyle: 'bold' },
+          columnStyles: { 0: { cellWidth: 12 }, 3: { cellWidth: 44, halign: 'right' } }
+        });
+
+        const y = doc.lastAutoTable.finalY + 7;
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(11);
+        doc.setTextColor(isRec ? 30 : 190, isRec ? 64 : 18, isRec ? 175 : 60);
+        doc.text(`Total ${isRec ? 'Receivable' : 'Payable'}: ${formatINR(total)} ${isRec ? 'Dr' : 'Cr'}`, pageW - 14, y, { align: 'right' });
+
+        doc.save(`${isRec ? 'Receivable' : 'Payables'}_${state.yearname.replace(/\s+/g, '') || 'FY'}.pdf`);
+        toast(`${isRec ? 'Receivable' : 'Payables'} PDF downloaded.`, 'success');
+      }
+
+      /* =====================================================================
+       * 10. FEATURE MODALS (Settings, Account CRUD, Voucher Edit/New, Search)
+       * ===================================================================== */
+      function openSettingsModal() {
+        let draftMode = state.mode;
+        let draftUrl = state.apiUrl;
+        openModal({
+          id: 'settings',
+          title: 'Display & Connection',
+          body: `
+            <div class="form-grid" style="gap:1.1rem;">
+              <div class="field">
+                <label>Theme</label>
+                <div class="segmented">
+                  <button type="button" class="seg-btn ${state.theme === 'light' ? 'active' : ''}" data-set-theme="light">${icon('sun', 16)} Light</button>
+                  <button type="button" class="seg-btn ${state.theme === 'dark' ? 'active' : ''}" data-set-theme="dark">${icon('moon', 16)} Dark</button>
+                </div>
+              </div>
+              <div class="field">
+                <label>Text Size</label>
+                <div class="segmented">
+                  ${['S', 'M', 'L', 'XL'].map((s) => `<button type="button" class="seg-btn ${state.font === s ? 'active' : ''}" data-set-font="${s}">${s}</button>`).join('')}
+                </div>
+              </div>
+              <div class="divider" style="margin:0.15rem 0;"></div>
+              <div class="field">
+                <label>Backend Mode</label>
+                <div class="segmented">
+                  <button type="button" class="seg-btn ${draftMode === 'preview' ? 'active' : ''}" data-set-mode="preview">Preview Mode</button>
+                  <button type="button" class="seg-btn ${draftMode === 'live' ? 'active' : ''}" data-set-mode="live">Live API</button>
+                </div>
+                <span class="field-hint">Preview Mode uses local demo data so you can test before uploading <code>api.php</code> to cPanel.</span>
+              </div>
+              <div class="field" id="apiUrlWrap" style="display:${draftMode === 'live' ? 'flex' : 'none'};">
+                <label for="apiUrlInput">PHP API Endpoint URL</label>
+                <input id="apiUrlInput" class="input mono" type="url" value="${esc(draftUrl)}" placeholder="${DEFAULT_API_URL}" />
+              </div>
+              ${draftMode === 'preview' ? `
+                <div class="helper-row">
+                  <span>Reset local demo database to defaults</span>
+                  <button type="button" class="btn btn-secondary btn-sm" id="resetMockBtn">${icon('refresh', 14)} Reset Data</button>
+                </div>
+              ` : ''}
+              ${pwaInstallButtonMarkup('settings')}
+            </div>
+          `,
+          footer: `
+            <button type="button" class="btn btn-secondary" data-modal-close>Close</button>
+            <button type="button" class="btn btn-primary" id="saveSettingsBtn">Apply</button>
+          `,
+          onMount: (root) => {
+            root.querySelectorAll('[data-set-theme]').forEach((btn) => {
+              btn.addEventListener('click', () => {
+                state.theme = btn.dataset.setTheme;
+                applyPreferences();
+                root.querySelectorAll('[data-set-theme]').forEach((b) => b.classList.toggle('active', b === btn));
+                renderTopbar();
+              });
+            });
+            root.querySelectorAll('[data-set-font]').forEach((btn) => {
+              btn.addEventListener('click', () => {
+                state.font = btn.dataset.setFont;
+                applyPreferences();
+                root.querySelectorAll('[data-set-font]').forEach((b) => b.classList.toggle('active', b === btn));
+                renderTopbar();
+              });
+            });
+            root.querySelectorAll('[data-set-mode]').forEach((btn) => {
+              btn.addEventListener('click', () => {
+                draftMode = btn.dataset.setMode;
+                root.querySelectorAll('[data-set-mode]').forEach((b) => b.classList.toggle('active', b === btn));
+                const wrap = root.querySelector('#apiUrlWrap');
+                if (wrap) wrap.style.display = draftMode === 'live' ? 'flex' : 'none';
+              });
+            });
+            root.querySelector('#resetMockBtn')?.addEventListener('click', () => {
+              saveMockDb(createSeedMockDb());
+              toast('Preview demo data reset.', 'success');
+              onPageEnter(state.page);
+            });
+            bindPwaInstallButtons(root);
+            root.querySelector('#saveSettingsBtn')?.addEventListener('click', () => {
+              const modeChanged = draftMode !== state.mode;
+              const urlInput = root.querySelector('#apiUrlInput');
+              if (urlInput && urlInput.value.trim()) {
+                const candidate = urlInput.value.trim();
+                if (!/^https?:\/\//i.test(candidate)) {
+                  toast('API URL must start with https:// or http://', 'error');
+                  return;
+                }
+                state.apiUrl = candidate;
+              }
+              state.mode = draftMode;
+              applyPreferences();
+              closeTopModal();
+              if (modeChanged && state.page !== 'login') {
+                toast(`Switched to ${state.mode === 'preview' ? 'Preview Mode' : 'Live API'}. Please sign in.`, 'info');
+                doLogout();
+              } else {
+                render();
+                toast('Preferences updated.', 'success');
+              }
+            });
+          }
+        });
+      }
+
+      async function openAccountModal(mode = 'add', accid = null) {
+        let initial = { accid: 0, accname: '', cityname: '', description: '', amount: '', drcr: 'Dr' };
+        if (mode === 'edit' && accid) {
+          try {
+            const resp = await apiRequest('get', { params: { cmpid: state.cmpid, accid } });
+            const signed = num(resp?.amount);
+            const inferredDrCr = (resp?.drcr === 'Cr' || resp?.drcr === 'Dr') ? resp.drcr : (signed < 0 ? 'Cr' : 'Dr');
+            initial = {
+              accid: Number(resp?.accid || accid),
+              accname: String(resp?.accname || ''),
+              cityname: String(resp?.cityname || ''),
+              description: String(resp?.description || ''),
+              amount: Math.abs(signed) > 0 ? String(Math.abs(signed)) : '',
+              drcr: inferredDrCr
+            };
+          } catch (err) {
+            toast(err.message || 'Could not load account details.', 'error');
+            return;
+          }
+        }
+
+        let drcr = initial.drcr;
+
+        openModal({
+          id: 'account-crud',
+          title: mode === 'edit' ? 'Edit Account' : 'Add Account',
+          body: `
+            <form id="accountForm" class="form-grid" autocomplete="off" novalidate>
+              <div id="accFormErr"></div>
+              <div class="field">
+                <label for="accNameIn">Account Name *</label>
+                <input id="accNameIn" class="input" type="text" required value="${esc(initial.accname)}" placeholder="e.g., Mahavir Hardware Store" />
+              </div>
+              <div class="field">
+                <label for="accCityIn">City</label>
+                <input id="accCityIn" class="input" type="text" value="${esc(initial.cityname)}" placeholder="e.g., Ahmedabad" />
+              </div>
+              <div class="field">
+                <label for="accDescIn">Description / Notes</label>
+                <textarea id="accDescIn" class="textarea" placeholder="Optional address, GST, or contact notes">${esc(initial.description)}</textarea>
+              </div>
+              <div class="form-grid cols-2">
+                <div class="field">
+                  <label for="accAmtIn">Opening Balance</label>
+                  <input id="accAmtIn" class="input mono" type="number" step="0.01" min="0" inputmode="decimal" value="${esc(initial.amount)}" placeholder="0.00" />
+                </div>
+                <div class="field">
+                  <label>Dr / Cr</label>
+                  <div class="segmented">
+                    <button type="button" class="seg-btn ${drcr === 'Dr' ? 'active-dr' : ''}" data-acc-drcr="Dr">Dr</button>
+                    <button type="button" class="seg-btn ${drcr === 'Cr' ? 'active-cr' : ''}" data-acc-drcr="Cr">Cr</button>
+                  </div>
+                </div>
+              </div>
+              <div class="field-hint mono" id="accBalPreview">${initial.amount ? `${formatINR(initial.amount)} ${drcr}` : '0.00 Dr'}</div>
+            </form>
+          `,
+          footer: `
+            ${mode === 'edit' ? `<button type="button" class="btn btn-ghost" style="margin-right:auto;color:var(--danger);" id="accDeleteBtn">${icon('trash', 16)} Delete</button>` : ''}
+            <button type="button" class="btn btn-secondary" data-modal-close>Cancel</button>
+            <button type="button" class="btn btn-primary" id="accSaveBtn">${mode === 'edit' ? 'Update' : 'Save Account'}</button>
+          `,
+          onMount: (root) => {
+            const amtIn = root.querySelector('#accAmtIn');
+            const preview = root.querySelector('#accBalPreview');
+            const updatePreview = () => {
+              const v = Math.abs(num(amtIn.value));
+              preview.textContent = `${formatINR(v)} ${drcr}`;
+            };
+            amtIn.addEventListener('input', updatePreview);
+
+            root.querySelectorAll('[data-acc-drcr]').forEach((btn) => {
+              btn.addEventListener('click', () => {
+                drcr = btn.dataset.accDrcr;
+                root.querySelectorAll('[data-acc-drcr]').forEach((b) => {
+                  b.classList.remove('active-dr', 'active-cr');
+                  if (b.dataset.accDrcr === drcr) b.classList.add(drcr === 'Dr' ? 'active-dr' : 'active-cr');
+                });
+                updatePreview();
+              });
+            });
+
+            root.querySelector('#accDeleteBtn')?.addEventListener('click', () => {
+              confirmDialog({
+                title: 'Delete Account?',
+                message: `Remove "${initial.accname}" and its transactions from ${state.yearname}? This cannot be undone.`,
+                confirmLabel: 'Delete',
+                danger: true,
+                onConfirm: async () => {
+                  try {
+                    await apiRequest('delete', { method: 'POST', body: { cmpid: state.cmpid, accid: initial.accid } });
+                    closeTopModal();
+                    toast('Account deleted.', 'success');
+                    if (Number(state.selectedLedgerAccId) === Number(initial.accid)) {
+                      state.selectedLedgerAccId = null;
+                      persistSession();
+                    }
+                    loadAccounts(state.accountsSearch);
+                  } catch (err) {
+                    toast(err.message || 'Delete failed.', 'error');
+                  }
+                }
+              });
+            });
+
+            const submitSave = async () => {
+              const errBox = root.querySelector('#accFormErr');
+              errBox.innerHTML = '';
+              const accname = root.querySelector('#accNameIn').value.trim();
+              if (!accname) {
+                errBox.innerHTML = `<div class="alert alert-error">${icon('alertCircle', 16)}<span>Account name is required.</span></div>`;
+                return;
+              }
+              const saveBtn = root.querySelector('#accSaveBtn');
+              saveBtn.disabled = true;
+              try {
+                await apiRequest('save', {
+                  method: 'POST',
+                  body: {
+                    cmpid: state.cmpid,
+                    mode,
+                    accid: mode === 'edit' ? initial.accid : 0,
+                    accname,
+                    cityname: root.querySelector('#accCityIn').value.trim(),
+                    description: root.querySelector('#accDescIn').value.trim(),
+                    amount: Math.abs(num(amtIn.value)),
+                    drcr
+                  }
+                });
+                closeTopModal();
+                toast(mode === 'edit' ? 'Account updated.' : 'Account added.', 'success');
+                loadAccounts(state.accountsSearch);
+              } catch (err) {
+                errBox.innerHTML = `<div class="alert alert-error">${icon('alertCircle', 16)}<span>${esc(err.message)}</span></div>`;
+                saveBtn.disabled = false;
+              }
+            };
+
+            root.querySelector('#accSaveBtn')?.addEventListener('click', submitSave);
+            root.querySelector('#accountForm')?.addEventListener('submit', (e) => { e.preventDefault(); submitSave(); });
+          }
+        });
+      }
+
+      async function openVoucherModal({ mode = 'add', accid, transid = null }) {
+        if (!accid) {
+          toast('Please select an account first.', 'error');
+          return;
+        }
+        let vDate = defaultVoucherDate(state.fystart);
+        let vType = 4;
+        let vNo = '';
+        let vAmt = '';
+        let vDrCr = 'Dr';
+        let vDesc = '';
+
+        if (mode === 'edit' && transid) {
+          try {
+            const resp = await apiRequest('get_voucher', {
+              params: { cmpid: state.cmpid, accid, transid }
+            });
+            if (Number(resp?.isopening) === 1) {
+              toast('Opening balance rows are locked. Edit them from Accounts.', 'error');
+              return;
+            }
+            vDate = String(resp?.transdate || vDate).slice(0, 10);
+            vType = Number(resp?.vouchtype || 1);
+            vNo = String(resp?.vouchno || '');
+            const signed = num(resp?.amount);
+            vAmt = String(Math.abs(signed));
+            vDrCr = vType === 4 ? 'Dr' : vType === 5 ? 'Cr' : (signed < 0 ? 'Cr' : 'Dr');
+            vDesc = String(resp?.description || '');
+          } catch (err) {
+            toast(err.message || 'Could not load voucher.', 'error');
+            return;
+          }
+        }
+
+        const acc = state.accounts.find((a) => Number(a.accid) === Number(accid));
+
+        openModal({
+          id: 'voucher-modal',
+          title: mode === 'edit' ? 'Edit Voucher' : 'New Voucher',
+          body: `
+            <form id="vModalForm" class="form-grid" autocomplete="off" novalidate>
+              <div class="helper-row" style="margin-bottom:-0.35rem;">
+                <span style="font-weight:600;color:var(--text);">${esc(acc?.accname || 'Selected Account')}</span>
+                <span>FY starts ${formatDate(state.fystart)}</span>
+              </div>
+              <div id="vModalErr"></div>
+              <div class="field">
+                <label>Voucher Type</label>
+                <div class="vtype-grid" id="vModalTypes">
+                  ${VOUCH_TYPES.map((vt) => `
+                    <button type="button" class="vtype-btn ${vType === vt.id ? vt.cls : ''}" data-vt="${vt.id}">
+                      <span>${vt.short}</span>
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+              <div class="form-grid cols-2">
+                <div class="field">
+                  <label for="vmDate">Date *</label>
+                  <input id="vmDate" class="input mono" type="date" min="${esc(state.fystart)}" value="${esc(vDate)}" required />
+                </div>
+                <div class="field">
+                  <label for="vmNo">Voucher No.</label>
+                  <input id="vmNo" class="input mono" type="text" value="${esc(vNo)}" placeholder="Auto / optional" />
+                </div>
+              </div>
+              <div class="form-grid cols-2">
+                <div class="field">
+                  <label for="vmAmt">Amount *</label>
+                  <input id="vmAmt" class="input mono" type="number" step="0.01" min="0" inputmode="decimal" value="${esc(vAmt)}" placeholder="0.00" required />
+                </div>
+                <div class="field">
+                  <label>Dr / Cr <span id="vmLockNote" class="lock-inline">${(vType === 4 || vType === 5) ? `${icon('lock', 12)} Locked` : ''}</span></label>
+                  <div class="segmented" id="vmDrCrSeg">
+                    <button type="button" class="seg-btn ${vDrCr === 'Dr' ? 'active-dr' : ''}" data-drcr="Dr" ${vType === 5 ? 'disabled' : ''}>Dr</button>
+                    <button type="button" class="seg-btn ${vDrCr === 'Cr' ? 'active-cr' : ''}" data-drcr="Cr" ${vType === 4 ? 'disabled' : ''}>Cr</button>
+                  </div>
+                </div>
+              </div>
+              <div class="field-hint mono" id="vmPreview">${formatINR(num(vAmt))} ${vDrCr}</div>
+              <div class="field">
+                <label for="vmDesc">Description / Narration</label>
+                <textarea id="vmDesc" class="textarea" placeholder="Invoice number, cheque details, notes...">${esc(vDesc)}</textarea>
+              </div>
+            </form>
+          `,
+          footer: `
+            <button type="button" class="btn btn-secondary" data-modal-close>Cancel</button>
+            <button type="button" class="btn btn-primary" id="vmSaveBtn">${mode === 'edit' ? 'Update Voucher' : 'Save Voucher'}</button>
+          `,
+          onMount: (root) => {
+            const amtIn = root.querySelector('#vmAmt');
+            const preview = root.querySelector('#vmPreview');
+            const lockNote = root.querySelector('#vmLockNote');
+
+            const syncDrCrUi = () => {
+              const locked = VOUCH_MAP[vType]?.lock || null;
+              if (locked) vDrCr = locked;
+              lockNote.innerHTML = locked ? `${icon('lock', 12)} Locked (${locked})` : '';
+              root.querySelectorAll('#vmDrCrSeg .seg-btn').forEach((b) => {
+                const side = b.dataset.drcr;
+                b.disabled = Boolean(locked && locked !== side);
+                b.classList.remove('active-dr', 'active-cr');
+                if (side === vDrCr) b.classList.add(side === 'Dr' ? 'active-dr' : 'active-cr');
+              });
+              preview.textContent = `${formatINR(Math.abs(num(amtIn.value)))} ${vDrCr}`;
+            };
+
+            root.querySelectorAll('#vmTypes .vtype-btn, #vModalTypes .vtype-btn').forEach((btn) => {
+              btn.addEventListener('click', () => {
+                vType = Number(btn.dataset.vt);
+                root.querySelectorAll('#vModalTypes .vtype-btn').forEach((b) => {
+                  b.classList.remove('active', 'active-sale', 'active-purchase');
+                  if (Number(b.dataset.vt) === vType) b.classList.add(VOUCH_MAP[vType].cls);
+                });
+                syncDrCrUi();
+              });
+            });
+
+            root.querySelectorAll('#vmDrCrSeg .seg-btn').forEach((btn) => {
+              btn.addEventListener('click', () => {
+                if (btn.disabled) return;
+                vDrCr = btn.dataset.drcr;
+                syncDrCrUi();
+              });
+            });
+
+            amtIn.addEventListener('input', syncDrCrUi);
+
+            const save = async () => {
+              const errBox = root.querySelector('#vModalErr');
+              errBox.innerHTML = '';
+              const transdate = root.querySelector('#vmDate').value;
+              const rawAmt = Math.abs(num(amtIn.value));
+              if (!transdate) {
+                errBox.innerHTML = `<div class="alert alert-error">${icon('alertCircle', 16)}<span>Please choose a valid date.</span></div>`;
+                return;
+              }
+              if (transdate < state.fystart) {
+                errBox.innerHTML = `<div class="alert alert-error">${icon('alertCircle', 16)}<span>Date must be on or after financial year start (${formatDate(state.fystart)}).</span></div>`;
+                toast(`Date cannot be before ${formatDate(state.fystart)}.`, 'error');
+                return;
+              }
+              if (rawAmt < 0.005) {
+                errBox.innerHTML = `<div class="alert alert-error">${icon('alertCircle', 16)}<span>Please enter a valid non-zero amount.</span></div>`;
+                return;
+              }
+              const signedAmt = vDrCr === 'Cr' ? -rawAmt : rawAmt;
+              const saveBtn = root.querySelector('#vmSaveBtn');
+              saveBtn.disabled = true;
+              try {
+                const payload = {
+                  cmpid: state.cmpid,
+                  accid: Number(accid),
+                  transdate,
+                  vouchtype: vType,
+                  vouchno: root.querySelector('#vmNo').value.trim(),
+                  description: root.querySelector('#vmDesc').value.trim(),
+                  amount: signedAmt
+                };
+                if (mode === 'edit') {
+                  payload.transid = Number(transid);
+                  await apiRequest('update_voucher', { method: 'POST', body: payload });
+                  toast('Voucher updated.', 'success');
+                } else {
+                  await apiRequest('save_voucher', { method: 'POST', body: payload });
+                  toast('Voucher saved.', 'success');
+                }
+                closeTopModal();
+                loadLedger(accid);
+              } catch (err) {
+                errBox.innerHTML = `<div class="alert alert-error">${icon('alertCircle', 16)}<span>${esc(err.message)}</span></div>`;
+                saveBtn.disabled = false;
+              }
+            };
+
+            root.querySelector('#vmSaveBtn')?.addEventListener('click', save);
+            root.querySelector('#vModalForm')?.addEventListener('submit', (e) => { e.preventDefault(); save(); });
+          }
+        });
+      }
+
+      function openAccountPicker(onPick) {
+        let query = '';
+        openModal({
+          id: 'acc-picker',
+          title: 'Select Account',
+          body: `
+            <div class="input-wrap has-lead" style="margin-bottom:0.75rem;">
+              <span class="input-lead">${icon('search', 18)}</span>
+              <input id="pickerSearch" class="input" type="search" placeholder="Search account name..." autocomplete="off" />
+            </div>
+            <div id="pickerList" class="list-card" style="max-height:52vh;overflow-y:auto;"></div>
+          `,
+          footer: `<button type="button" class="btn btn-secondary" data-modal-close>Close</button>`,
+          onMount: (root) => {
+            const listEl = root.querySelector('#pickerList');
+            const draw = () => {
+              const q = query.trim().toLowerCase();
+              const filtered = state.accounts.filter((a) => !q || a.accname.toLowerCase().includes(q) || a.cityname.toLowerCase().includes(q));
+              if (!filtered.length) {
+                listEl.innerHTML = `<div class="state-box" style="padding:1.5rem;">No matching accounts.</div>`;
+                return;
+              }
+              listEl.innerHTML = filtered.map((a) => `
+                <button type="button" class="list-row" data-pick-acc="${a.accid}">
+                  <div class="row-main">
+                    <div class="row-title">${esc(a.accname)}</div>
+                    <div class="row-meta">${esc(a.cityname || a.description || 'Ledger account')}</div>
+                  </div>
+                  ${icon('chevronRight', 18)}
+                </button>
+              `).join('');
+              listEl.querySelectorAll('[data-pick-acc]').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                  const id = Number(btn.dataset.pickAcc);
+                  closeTopModal();
+                  onPick(id);
+                });
+              });
+            };
+            root.querySelector('#pickerSearch').addEventListener('input', (e) => {
+              query = e.target.value;
+              draw();
+            });
+            draw();
+            setTimeout(() => root.querySelector('#pickerSearch')?.focus(), 60);
+          }
+        });
+      }
+
+      /* =====================================================================
+       * 11. RENDER HELPERS
+       * ===================================================================== */
+      function renderTopbar() {
+        const el = document.getElementById('topbar-slot');
+        if (!el) return;
+        const sub = state.cmpname
+          ? (state.yearname ? `${state.cmpname} · ${state.yearname}` : state.cmpname)
+          : (state.mode === 'preview' ? 'Preview Mode' : 'Live API');
+        el.innerHTML = `
+          <header class="topbar">
+            <div class="topbar-inner">
+              <button type="button" class="brand" id="brandHomeBtn" aria-label="Go to Main Menu">
+                <div class="brand-mark">HA</div>
+                <div class="brand-text">
+                  <div class="brand-title">Hind Acc 10.0</div>
+                  <div class="brand-sub">${esc(sub)}</div>
+                </div>
+              </button>
+              <div class="topbar-actions">
+                <div class="font-switcher" role="group" aria-label="Font size">
+                  ${['S', 'M', 'L', 'XL'].map((s) => `<button type="button" class="font-btn ${state.font === s ? 'active' : ''}" data-top-font="${s}" aria-label="Font size ${s}">${s}</button>`).join('')}
+                </div>
+                <button type="button" class="icon-btn bordered" id="topThemeBtn" aria-label="Toggle theme">
+                  ${icon(state.theme === 'dark' ? 'sun' : 'moon', 18)}
+                </button>
+                <button type="button" class="icon-btn bordered" id="topSettingsBtn" aria-label="Display and connection settings">
+                  ${icon('settings', 18)}
+                </button>
+              </div>
+            </div>
+          </header>
+        `;
+        el.querySelector('#brandHomeBtn')?.addEventListener('click', () => {
+          if (state.cmpid) navigate('menu', { resetStack: true });
+        });
+        el.querySelectorAll('[data-top-font]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.font = btn.dataset.topFont;
+            applyPreferences();
+            renderTopbar();
+          });
+        });
+        el.querySelector('#topThemeBtn')?.addEventListener('click', () => {
+          state.theme = state.theme === 'dark' ? 'light' : 'dark';
+          applyPreferences();
+          renderTopbar();
+        });
+        el.querySelector('#topSettingsBtn')?.addEventListener('click', openSettingsModal);
+      }
+
+      function renderFab() {
+        document.getElementById('fab-back')?.remove();
+        document.getElementById('fab-pdf')?.remove();
+        document.getElementById('closing-pill-wrap')?.remove();
+
+        // Bottom-left icon-only PDF button on Ledger, Receivable, Payables (only when no modal covers)
+        if (state.modals.length === 0 && ['ledger', 'receivable', 'payables'].includes(state.page)) {
+          const pdfBtn = document.createElement('button');
+          pdfBtn.type = 'button';
+          pdfBtn.id = 'fab-pdf';
+          pdfBtn.className = 'fab-pdf';
+          pdfBtn.setAttribute('aria-label', 'Download A4 PDF');
+          pdfBtn.title = 'Download A4 PDF';
+          pdfBtn.innerHTML = icon('download', 22);
+          pdfBtn.addEventListener('click', () => {
+            if (state.page === 'ledger') exportLedgerPDF();
+            else exportSummaryReportPDF(state.page);
+          });
+          document.body.appendChild(pdfBtn);
+        }
+
+        // Bottom closing balance pill on Account Ledger
+        if (state.modals.length === 0 && state.page === 'ledger' && state.selectedLedgerAccId && !state.ledgerLoading) {
+          const wrap = document.createElement('div');
+          wrap.id = 'closing-pill-wrap';
+          wrap.className = 'closing-pill-wrap';
+          const isCr = state.ledgerClosing < -0.004;
+          wrap.innerHTML = `
+            <div class="closing-pill ${isCr ? 'cr' : 'dr'}" role="status">
+              <span style="font-weight:600;opacity:0.85;">Closing</span>
+              <span class="mono">${formatINR(state.ledgerClosing, true)}</span>
+            </div>
+          `;
+          document.body.appendChild(wrap);
+        }
+
+        // Floating icon-only back button at bottom-right on all non-login screens OR whenever a dialog is open
+        if (state.page !== 'login' || state.modals.length > 0) {
+          const backBtn = document.createElement('button');
+          backBtn.type = 'button';
+          backBtn.id = 'fab-back';
+          backBtn.className = 'fab-back';
+          backBtn.setAttribute('aria-label', state.modals.length > 0 ? 'Close dialog' : 'Go back');
+          backBtn.title = state.modals.length > 0 ? 'Close' : 'Back';
+          backBtn.innerHTML = icon('arrowLeft', 22);
+          backBtn.addEventListener('click', goBack);
+          document.body.appendChild(backBtn);
+        }
+      }
+
+      function renderModals() {
+        const host = document.getElementById('modal-root');
+        if (!state.modals.length) {
+          host.innerHTML = '';
+          return;
+        }
+        const m = state.modals[state.modals.length - 1];
+        host.innerHTML = `
+          <div class="modal-backdrop" id="activeBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitleText">
+            <div class="modal-panel">
+              <div class="modal-handle"></div>
+              <div class="modal-head">
+                <h2 class="modal-title" id="modalTitleText">${esc(m.title)}</h2>
+                <button type="button" class="icon-btn" data-modal-close aria-label="Close">${icon('x', 20)}</button>
+              </div>
+              <div class="modal-body">${m.body}</div>
+              ${m.footer ? `<div class="modal-foot">${m.footer}</div>` : ''}
+            </div>
+          </div>
+        `;
+        host.querySelectorAll('[data-modal-close]').forEach((b) => b.addEventListener('click', closeTopModal));
+        host.querySelector('#activeBackdrop')?.addEventListener('click', (e) => {
+          if (e.target.id === 'activeBackdrop') closeTopModal();
+        });
+        if (typeof m.onMount === 'function') m.onMount(host);
+      }
+
+      /* =====================================================================
+       * 12. VIEWS
+       * ===================================================================== */
+      function viewLogin() {
+        return `
+          <div class="login-shell">
+            <div class="login-grid">
+              <section class="login-hero">
+                <div style="display:inline-flex;align-items:center;gap:0.65rem;">
+                  <div class="brand-mark" style="width:2.75rem;height:2.75rem;font-size:1.05rem;">HA</div>
+                  <span style="font-weight:700;color:var(--text-2);font-size:0.95rem;">Multi-Company Accounting</span>
+                </div>
+                <h1>Hind Acc 10.0</h1>
+                <p>Fast mobile-first vouchers, party ledgers, receivable and payable tracking, and instant A4 PDF statements across all your companies and financial years.</p>
+                <div class="login-feature-list">
+                  <div class="login-feature">
+                    <div class="login-feature-icon tone-indigo">${icon('plusCircle', 19)}</div>
+                    <span>Adjustment, Cash, Bank, Sale &amp; Purchase entries with FY date rules</span>
+                  </div>
+                  <div class="login-feature">
+                    <div class="login-feature-icon tone-emerald">${icon('bookOpen', 19)}</div>
+                    <span>Live party ledgers with running balance &amp; one-tap A4 PDF export</span>
+                  </div>
+                  <div class="login-feature">
+                    <div class="login-feature-icon tone-amber">${icon('shield', 19)}</div>
+                    <span>Works offline in Preview Mode or connects straight to cPanel PHP/MySQL</span>
+                  </div>
+                </div>
+              </section>
+
+              <section class="card pad-lg">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;margin-bottom:1.1rem;">
+                  <div>
+                    <h2 style="margin:0;font-size:1.25rem;font-weight:700;">Company Sign In</h2>
+                    <p style="margin:0.15rem 0 0;font-size:0.82rem;color:var(--muted);">Choose mode and enter credentials</p>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:0.35rem;">
+                    <button type="button" class="icon-btn bordered" id="loginThemeBtn" aria-label="Toggle theme">${icon(state.theme === 'dark' ? 'sun' : 'moon', 17)}</button>
+                    <button type="button" class="icon-btn bordered" id="loginSettingsBtn" aria-label="Font and API settings">${icon('settings', 17)}</button>
+                  </div>
+                </div>
+
+                <div class="segmented" style="margin-bottom:1.1rem;">
+                  <button type="button" class="seg-btn ${state.mode === 'preview' ? 'active' : ''}" data-login-mode="preview">Preview Mode</button>
+                  <button type="button" class="seg-btn ${state.mode === 'live' ? 'active' : ''}" data-login-mode="live">Live API</button>
+                </div>
+
+                ${state.loginError ? `<div class="alert alert-error" style="margin-bottom:1rem;">${icon('alertCircle', 17)}<span>${esc(state.loginError)}</span></div>` : ''}
+
+                <form id="loginForm" class="form-grid" autocomplete="off" novalidate>
+                  <div class="field">
+                    <label for="loginCompany">Company Name</label>
+                    <input
+                      id="loginCompany"
+                      name="hind_cmp_entry"
+                      class="input"
+                      type="text"
+                      required
+                      autocomplete="off"
+                      autocorrect="off"
+                      autocapitalize="off"
+                      spellcheck="false"
+                      placeholder="Enter company name"
+                      value="${esc(state.cmpname)}"
+                    />
+                  </div>
+                  <div class="field">
+                    <label for="loginPassword">Password</label>
+                    <div class="input-wrap">
+                      <input
+                        id="loginPassword"
+                        name="hind_pass_entry"
+                        class="input"
+                        type="${state.showPass ? 'text' : 'password'}"
+                        required
+                        autocomplete="one-time-code"
+                        autocorrect="off"
+                        autocapitalize="off"
+                        spellcheck="false"
+                        placeholder="Enter password"
+                      />
+                      <button type="button" class="input-trail-btn" id="togglePassBtn" aria-label="${state.showPass ? 'Hide password' : 'Show password'}">
+                        ${icon(state.showPass ? 'eyeOff' : 'eye', 18)}
+                      </button>
+                    </div>
+                  </div>
+                  <button type="submit" class="btn btn-primary btn-block" id="loginSubmitBtn" ${state.loginBusy ? 'disabled' : ''}>
+                    ${state.loginBusy ? 'Signing in...' : 'Continue to Financial Years'}
+                  </button>
+                </form>
+
+                <div class="divider"></div>
+                ${state.mode === 'preview' ? `
+                  <div class="helper-row">
+                    <span>Demo: <strong style="color:var(--text);">Shree Ganesh Traders</strong> / <strong style="color:var(--text);">1234</strong></span>
+                    <button type="button" class="inline-link" id="fillDemoBtn">Fill demo</button>
+                  </div>
+                ` : `
+                  <div class="helper-row">
+                    <span class="mono" style="font-size:0.75rem;overflow:hidden;text-overflow:ellipsis;">${esc(state.apiUrl)}</span>
+                    <button type="button" class="inline-link" id="editEndpointBtn">Edit URL</button>
+                  </div>
+                `}
+                ${pwaInstallButtonMarkup('login')}
+              </section>
+            </div>
+          </div>
+        `;
+      }
+
+      function viewYears() {
+        const years = state.availableYears || [];
+        return `
+          <div id="topbar-slot"></div>
+          <main class="main-shell">
+            <div class="section-head">
+              <div>
+                <h1 class="page-title">Select Financial Year</h1>
+                <p class="page-sub">${esc(state.cmpname)} · ${years.length} matching year${years.length === 1 ? '' : 's'}</p>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" id="yrLogoutBtn">${icon('logOut', 16)} Sign Out</button>
+            </div>
+            <div class="menu-grid cols-2">
+              ${years.map((y) => `
+                <button type="button" class="module-card" data-select-year="${y.cmpid}">
+                  <div class="module-icon tone-indigo">${icon('calendar', 26)}</div>
+                  <div class="module-body">
+                    <div class="module-title">${esc(y.yearname || `Year #${y.cmpid}`)}</div>
+                    <div class="module-desc">Starts ${esc(formatDate(y.fystart))} · Company ID ${y.cmpid}</div>
+                  </div>
+                  <span class="module-chevron">${icon('chevronRight', 20)}</span>
+                </button>
+              `).join('')}
+            </div>
+          </main>
+        `;
+      }
+
+      function viewMenu() {
+        return `
+          <div id="topbar-slot"></div>
+          <main class="main-shell">
+            <div class="section-head">
+              <div>
+                <h1 class="page-title">${esc(state.cmpname)}</h1>
+                <p class="page-sub">${esc(state.yearname)} · Starts ${esc(formatDate(state.fystart))} · ${state.mode === 'preview' ? 'Preview Mode' : 'Live API'}</p>
+              </div>
+              <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+                ${state.availableYears.length > 1 ? `<button type="button" class="btn btn-secondary btn-sm" id="switchYearBtn">${icon('switchUser', 16)} Switch Year</button>` : ''}
+                <button type="button" class="btn btn-secondary btn-sm" id="menuLogoutBtn">${icon('logOut', 16)} Logout</button>
+              </div>
+            </div>
+
+            <div class="kpi-strip">
+              <button type="button" class="kpi-card" id="kpiRecBtn">
+                <div class="kpi-label">
+                  <span>Receivable</span>
+                  ${drcrBadge('Dr')}
+                </div>
+                <div class="kpi-val amt-dr">${state.kpiReceivable !== null ? formatINR(state.kpiReceivable) : '—'}</div>
+              </button>
+              <button type="button" class="kpi-card" id="kpiPayBtn">
+                <div class="kpi-label">
+                  <span>Payables</span>
+                  ${drcrBadge('Cr')}
+                </div>
+                <div class="kpi-val amt-cr">${state.kpiPayable !== null ? formatINR(state.kpiPayable) : '—'}</div>
+              </button>
+            </div>
+
+            <div class="menu-grid cols-3">
+              <button type="button" class="module-card" data-nav="addVoucher">
+                <div class="module-icon tone-indigo">${icon('plusCircle', 28)}</div>
+                <div class="module-body">
+                  <div class="module-title">Add Voucher</div>
+                  <div class="module-desc">Record Adjustment, Cash, Bank, Sale, or Purchase entries.</div>
+                </div>
+                <span class="module-chevron">${icon('chevronRight', 20)}</span>
+              </button>
+
+              <button type="button" class="module-card" data-nav="accounts">
+                <div class="module-icon tone-emerald">${icon('users', 28)}</div>
+                <div class="module-body">
+                  <div class="module-title">Accounts</div>
+                  <div class="module-desc">Search, create, edit, or delete party ledgers and opening balances.</div>
+                </div>
+                <span class="module-chevron">${icon('chevronRight', 20)}</span>
+              </button>
+
+              <button type="button" class="module-card" data-nav="reports">
+                <div class="module-icon tone-amber">${icon('barChart', 28)}</div>
+                <div class="module-body">
+                  <div class="module-title">Financial Reports</div>
+                  <div class="module-desc">Account Ledger with A4 PDF export, Receivable, and Payables.</div>
+                </div>
+                <span class="module-chevron">${icon('chevronRight', 20)}</span>
+              </button>
+            </div>
+          </main>
+        `;
+      }
+
+      function viewAddVoucher() {
+        const vt = VOUCH_MAP[state.avVouchType] || VOUCH_TYPES[0];
+        const locked = vt.lock;
+        if (locked) state.avDrCr = locked;
+
+        return `
+          <div id="topbar-slot"></div>
+          <main class="main-shell">
+            <div class="section-head">
+              <div>
+                <h1 class="page-title">Add Voucher</h1>
+                <p class="page-sub">${esc(state.yearname)} · Dates must be on or after ${esc(formatDate(state.fystart))}</p>
+              </div>
+            </div>
+
+            <div class="card pad-lg">
+              ${state.avError ? `<div class="alert alert-error" style="margin-bottom:1rem;">${icon('alertCircle', 17)}<span>${esc(state.avError)}</span></div>` : ''}
+              <form id="addVoucherForm" class="form-grid cols-2" autocomplete="off" novalidate>
+                <div class="field span-2">
+                  <label for="avAccount">Account *</label>
+                  <div style="display:flex;gap:0.45rem;">
+                    <select id="avAccount" class="select" required>
+                      <option value="">Choose an account...</option>
+                      ${state.accounts.map((a) => `<option value="${a.accid}" ${String(state.avAccountId) === String(a.accid) ? 'selected' : ''}>${esc(a.accname)}${a.cityname ? ` (${esc(a.cityname)})` : ''}</option>`).join('')}
+                    </select>
+                    <button type="button" class="icon-btn bordered" id="avSearchAccBtn" aria-label="Search accounts" title="Search accounts">${icon('search', 18)}</button>
+                  </div>
+                </div>
+
+                <div class="field span-2">
+                  <label>Voucher Type</label>
+                  <div class="vtype-grid">
+                    ${VOUCH_TYPES.map((v) => `
+                      <button type="button" class="vtype-btn ${state.avVouchType === v.id ? v.cls : ''}" data-av-type="${v.id}">
+                        <span>${v.name}</span>
+                        ${v.lock ? `<span style="font-size:0.65rem;opacity:0.85;">${icon('lock', 10)} ${v.lock} only</span>` : ''}
+                      </button>
+                    `).join('')}
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="avDate">Date *</label>
+                  <input id="avDate" class="input mono" type="date" min="${esc(state.fystart)}" value="${esc(state.avDate || defaultVoucherDate(state.fystart))}" required />
+                  <span class="field-hint">Min: ${esc(formatDate(state.fystart))}</span>
+                </div>
+
+                <div class="field">
+                  <label for="avVouchNo">Voucher No.</label>
+                  <input id="avVouchNo" class="input mono" type="text" value="${esc(state.avVouchNo)}" placeholder="Optional reference" />
+                </div>
+
+                <div class="field">
+                  <label for="avAmount">Amount *</label>
+                  <input id="avAmount" class="input mono" type="number" step="0.01" min="0" inputmode="decimal" value="${esc(state.avAmount)}" placeholder="0.00" required />
+                  <span class="field-hint mono" id="avAmtPreview">${formatINR(num(state.avAmount))} ${state.avDrCr}</span>
+                </div>
+
+                <div class="field">
+                  <label>Dr / Cr ${locked ? `<span class="lock-inline">${icon('lock', 12)} Locked to ${locked}</span>` : ''}</label>
+                  <div class="segmented">
+                    <button type="button" class="seg-btn ${state.avDrCr === 'Dr' ? 'active-dr' : ''}" data-av-drcr="Dr" ${locked === 'Cr' ? 'disabled' : ''}>Dr (Debit)</button>
+                    <button type="button" class="seg-btn ${state.avDrCr === 'Cr' ? 'active-cr' : ''}" data-av-drcr="Cr" ${locked === 'Dr' ? 'disabled' : ''}>Cr (Credit)</button>
+                  </div>
+                </div>
+
+                <div class="field span-2">
+                  <label for="avDesc">Description / Narration</label>
+                  <textarea id="avDesc" class="textarea" placeholder="Invoice details, payment reference, or notes">${esc(state.avDesc)}</textarea>
+                </div>
+
+                <div class="span-2" style="display:flex;gap:0.65rem;flex-wrap:wrap;margin-top:0.25rem;">
+                  <button type="submit" class="btn btn-primary" style="flex:1;min-width:11rem;" ${state.avBusy ? 'disabled' : ''}>
+                    ${icon('check', 18)} ${state.avBusy ? 'Saving...' : 'Save Voucher'}
+                  </button>
+                  <button type="button" class="btn btn-secondary" id="avClearBtn">Clear</button>
+                </div>
+              </form>
+            </div>
+          </main>
+        `;
+      }
+
+      function accountsListMarkup() {
+        if (state.accountsLoading) {
+          return `<div class="list-card"><div class="state-box"><div class="spinner"></div><span>Loading accounts...</span></div></div>`;
+        }
+        if (state.accountsError) {
+          return `<div class="alert alert-error">${icon('alertCircle', 18)}<span>${esc(state.accountsError)}</span></div>`;
+        }
+        if (!state.accounts.length) {
+          return `
+            <div class="list-card">
+              <div class="state-box">
+                ${icon('users', 32)}
+                <div style="font-weight:600;color:var(--text);">No accounts found</div>
+                <span>${state.accountsSearch ? 'Try a different search term.' : 'Add your first ledger account to get started.'}</span>
+              </div>
+            </div>
+          `;
+        }
+        return `
+          <div class="list-card">
+            ${state.accounts.map((a) => `
+              <div class="list-row">
+                <button type="button" class="row-main" style="text-align:left;" data-open-acc-ledger="${a.accid}">
+                  <div class="row-title">${esc(a.accname)}</div>
+                  <div class="row-meta">${esc([a.cityname, a.description].filter(Boolean).join(' · ') || 'No additional notes')}</div>
+                </button>
+                <div class="row-right">
+                  <div class="row-amount">
+                    <span class="${a.opening_amount < -0.004 ? 'amt-cr' : 'amt-dr'}">${formatINR(a.opening_amount)}</span>
+                    ${Math.abs(a.opening_amount) >= 0.005 ? drcrBadge(a.opening_amount) : '<span class="field-hint">0.00</span>'}
+                  </div>
+                  <div class="acc-actions">
+                    <button type="button" class="icon-btn" data-edit-acc="${a.accid}" aria-label="Edit ${esc(a.accname)}" title="Edit">${icon('edit', 17)}</button>
+                    <button type="button" class="icon-btn danger-hover" data-del-acc="${a.accid}" aria-label="Delete ${esc(a.accname)}" title="Delete">${icon('trash', 17)}</button>
+                  </div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      function renderAccountsListOnly() {
+        const host = document.getElementById('accountsListHost');
+        if (!host) return;
+        host.innerHTML = accountsListMarkup();
+        bindAccountRowEvents(host);
+      }
+
+      function bindAccountRowEvents(root) {
+        root.querySelectorAll('[data-edit-acc]').forEach((btn) => {
+          btn.addEventListener('click', () => openAccountModal('edit', Number(btn.dataset.editAcc)));
+        });
+        root.querySelectorAll('[data-open-acc-ledger]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.selectedLedgerAccId = Number(btn.dataset.openAccLedger);
+            persistSession();
+            navigate('ledger');
+          });
+        });
+        root.querySelectorAll('[data-del-acc]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = Number(btn.dataset.delAcc);
+            const acc = state.accounts.find((a) => a.accid === id);
+            confirmDialog({
+              title: 'Delete Account?',
+              message: `Delete "${acc?.accname || 'this account'}" and all its entries for ${state.yearname}?`,
+              confirmLabel: 'Delete',
+              danger: true,
+              onConfirm: async () => {
+                try {
+                  await apiRequest('delete', { method: 'POST', body: { cmpid: state.cmpid, accid: id } });
+                  toast('Account deleted.', 'success');
+                  loadAccounts(state.accountsSearch);
+                } catch (err) {
+                  toast(err.message || 'Delete failed.', 'error');
+                }
+              }
+            });
+          });
+        });
+      }
+
+      function viewAccounts() {
+        return `
+          <div id="topbar-slot"></div>
+          <main class="main-shell">
+            <div class="section-head">
+              <div>
+                <h1 class="page-title">Accounts</h1>
+                <p class="page-sub">Opening balances shown in Indian format · Tap a name for its ledger</p>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" id="addAccountBtn">${icon('plus', 17)} Add Account</button>
+            </div>
+
+            <div class="input-wrap has-lead" style="margin-bottom:0.9rem;">
+              <span class="input-lead">${icon('search', 18)}</span>
+              <input id="accSearchInput" class="input" type="search" value="${esc(state.accountsSearch)}" placeholder="Live search by account name..." autocomplete="off" />
+            </div>
+
+            <div id="accountsListHost">${accountsListMarkup()}</div>
+          </main>
+        `;
+      }
+
+      function reportTabsMarkup(active) {
+        return `
+          <div class="report-tabs" role="tablist">
+            <button type="button" class="seg-btn ${active === 'ledger' ? 'active' : ''}" data-nav="ledger">${icon('bookOpen', 15)} Ledger</button>
+            <button type="button" class="seg-btn ${active === 'receivable' ? 'active' : ''}" data-nav="receivable">${icon('arrowDownLeft', 15)} Receivable</button>
+            <button type="button" class="seg-btn ${active === 'payables' ? 'active' : ''}" data-nav="payables">${icon('arrowUpRight', 15)} Payables</button>
+          </div>
+        `;
+      }
+
+      function viewReportsHub() {
+        return `
+          <div id="topbar-slot"></div>
+          <main class="main-shell">
+            <div class="section-head">
+              <div>
+                <h1 class="page-title">Financial Reports</h1>
+                <p class="page-sub">${esc(state.cmpname)} · ${esc(state.yearname)}</p>
+              </div>
+            </div>
+            <div class="menu-grid cols-3">
+              <button type="button" class="module-card" data-nav="ledger">
+                <div class="module-icon tone-blue">${icon('bookOpen', 28)}</div>
+                <div class="module-body">
+                  <div class="module-title">Account Ledger</div>
+                  <div class="module-desc">Full entry history, running balance switch, quick edit/delete, and A4 PDF download.</div>
+                </div>
+                <span class="module-chevron">${icon('chevronRight', 20)}</span>
+              </button>
+
+              <button type="button" class="module-card" data-nav="receivable">
+                <div class="module-icon tone-teal">${icon('arrowDownLeft', 28)}</div>
+                <div class="module-body">
+                  <div class="module-title">Receivable</div>
+                  <div class="module-desc">Total amounts due from parties (Dr). Tap any account to open its ledger.</div>
+                </div>
+                <span class="module-chevron">${icon('chevronRight', 20)}</span>
+              </button>
+
+              <button type="button" class="module-card" data-nav="payables">
+                <div class="module-icon tone-rose">${icon('arrowUpRight', 28)}</div>
+                <div class="module-body">
+                  <div class="module-title">Payables</div>
+                  <div class="module-desc">Total amounts owed to suppliers (Cr). Tap any account to open its ledger.</div>
+                </div>
+                <span class="module-chevron">${icon('chevronRight', 20)}</span>
+              </button>
+            </div>
+          </main>
+        `;
+      }
+
+      function viewLedger() {
+        const selectedEntry = state.ledgerEntries.find((e) => e.transid === state.selectedTransId);
+        const canModify = Boolean(selectedEntry && selectedEntry.isopening !== 1);
+
+        let running = 0;
+        const computedRows = state.ledgerEntries.map((e) => {
+          running += e.amount;
+          return { ...e, running };
+        });
+
+        return `
+          <div id="topbar-slot"></div>
+          <main class="main-shell has-bottom-bar">
+            ${reportTabsMarkup('ledger')}
+            <div class="section-head" style="margin-bottom:0.75rem;">
+              <div>
+                <h1 class="page-title">Account Ledger</h1>
+                <p class="page-sub">Select a transaction row to edit or delete · Opening rows are locked</p>
+              </div>
+            </div>
+
+            <div class="card" style="margin-bottom:0.9rem;">
+              <div class="ledger-toolbar">
+                <div class="ledger-account-row">
+                  <select id="ledgerAccSelect" class="select" aria-label="Select account">
+                    ${state.accounts.length ? '' : '<option value="">No accounts</option>'}
+                    ${state.accounts.map((a) => `<option value="${a.accid}" ${Number(state.selectedLedgerAccId) === Number(a.accid) ? 'selected' : ''}>${esc(a.accname)}${a.cityname ? ` (${esc(a.cityname)})` : ''}</option>`).join('')}
+                  </select>
+                  <button type="button" class="icon-btn bordered" id="ledgerSearchAccBtn" aria-label="Search accounts" title="Search accounts">${icon('search', 18)}</button>
+                </div>
+
+                <div class="ledger-controls">
+                  <button type="button" class="icon-btn primary-soft" id="ledgerNewBtn" aria-label="New voucher" title="New voucher" ${!state.selectedLedgerAccId ? 'disabled' : ''}>${icon('plus', 19)}</button>
+                  <button type="button" class="icon-btn bordered" id="ledgerEditBtn" aria-label="Edit selected voucher" title="Edit selected" ${!canModify ? 'disabled' : ''}>${icon('edit', 18)}</button>
+                  <button type="button" class="icon-btn bordered danger-hover" id="ledgerDelBtn" aria-label="Delete selected voucher" title="Delete selected" ${!canModify ? 'disabled' : ''}>${icon('trash', 18)}</button>
+                </div>
+              </div>
+
+              <div class="helper-row">
+                <label class="switch-label" id="runningBalToggle" role="switch" aria-checked="${state.runningBal}">
+                  <span class="switch-track ${state.runningBal ? 'on' : ''}"><span class="switch-thumb"></span></span>
+                  <span>Running balance</span>
+                </label>
+                <span>${computedRows.length} entr${computedRows.length === 1 ? 'y' : 'ies'}</span>
+              </div>
+            </div>
+
+            ${state.ledgerLoading ? `
+              <div class="list-card"><div class="state-box"><div class="spinner"></div><span>Loading ledger entries...</span></div></div>
+            ` : state.ledgerError ? `
+              <div class="alert alert-error">${icon('alertCircle', 18)}<span>${esc(state.ledgerError)}</span></div>
+            ` : !computedRows.length ? `
+              <div class="list-card"><div class="state-box">${icon('fileText', 32)}<div>No entries for this account yet.</div></div></div>
+            ` : `
+              <div class="list-card">
+                <div class="table-wrap ledger-desktop-wrap">
+                  <table class="ledger-table">
+                    <thead>
+                      <tr>
+                        <th>Date</th>
+                        <th>Type</th>
+                        <th>Description</th>
+                        <th class="num">Amount</th>
+                        ${state.runningBal ? '<th class="num">Running</th>' : ''}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      ${computedRows.map((e) => {
+                        const isOp = e.isopening === 1;
+                        const isSel = !isOp && state.selectedTransId === e.transid;
+                        return `
+                          <tr class="ledger-row ${isOp ? 'opening' : ''} ${isSel ? 'selected' : ''}" data-ledger-row="${e.transid}" data-is-op="${e.isopening}">
+                            <td class="mono" style="white-space:nowrap;">${formatDate(e.transdate)}</td>
+                            <td style="white-space:nowrap;">
+                              ${isOp ? `<span class="lock-inline">${icon('lock', 12)} Opening</span>` : `<span class="type-tag">${esc(vouchTypeName(e.vouchtype))}</span>`}
+                            </td>
+                            <td>
+                              <div>${esc(e.description || (isOp ? 'Opening Balance' : '—'))}</div>
+                              ${e.vouchno ? `<div class="field-hint mono">${esc(e.vouchno)}</div>` : ''}
+                            </td>
+                            <td class="num mono" style="white-space:nowrap;">
+                              <span class="${e.amount < 0 ? 'amt-cr' : 'amt-dr'}" style="font-weight:600;margin-right:0.35rem;">${formatINR(e.amount)}</span>
+                              ${drcrBadge(e.amount)}
+                            </td>
+                            ${state.runningBal ? `
+                              <td class="num mono" style="white-space:nowrap;">
+                                <span class="${e.running < 0 ? 'amt-cr' : 'amt-dr'}" style="margin-right:0.35rem;">${formatINR(e.running)}</span>
+                                ${drcrBadge(e.running)}
+                              </td>
+                            ` : ''}
+                          </tr>
+                        `;
+                      }).join('')}
+                    </tbody>
+                  </table>
+                </div>
+
+                <div class="ledger-mobile-list">
+                  ${computedRows.map((e) => {
+                    const isOp = e.isopening === 1;
+                    const isSel = !isOp && state.selectedTransId === e.transid;
+                    return `
+                      <div class="ledger-m-row ${isOp ? 'opening' : ''} ${isSel ? 'selected' : ''}" data-ledger-row="${e.transid}" data-is-op="${e.isopening}">
+                        <div style="min-width:0;flex:1;">
+                          <div style="display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap;margin-bottom:0.2rem;">
+                            <span class="mono" style="font-size:0.78rem;color:var(--muted);">${formatDate(e.transdate)}</span>
+                            <span style="color:var(--border-strong);">·</span>
+                            ${isOp ? `<span class="lock-inline">${icon('lock', 12)} Opening</span>` : `<span class="type-tag">${esc(vouchTypeName(e.vouchtype))}${e.vouchno ? ` (${esc(e.vouchno)})` : ''}</span>`}
+                          </div>
+                          <div style="font-size:0.9rem;font-weight:500;color:var(--text);">${esc(e.description || (isOp ? 'Opening Balance' : '—'))}</div>
+                        </div>
+                        <div class="row-amount">
+                          <div style="display:flex;align-items:center;gap:0.3rem;">
+                            <span class="${e.amount < 0 ? 'amt-cr' : 'amt-dr'}">${formatINR(e.amount)}</span>
+                            ${drcrBadge(e.amount)}
+                          </div>
+                          ${state.runningBal ? `<div style="font-size:0.73rem;color:var(--muted);">Bal ${formatINR(e.running, true)}</div>` : ''}
+                        </div>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            `}
+          </main>
+        `;
+      }
+
+      function viewSummaryReport(kind) {
+        const isRec = kind === 'receivable';
+        const rows = isRec ? state.recRows : state.payRows;
+        const loading = isRec ? state.recLoading : state.payLoading;
+        const error = isRec ? state.recError : state.payError;
+        const q = (isRec ? state.recSearch : state.paySearch).trim().toLowerCase();
+        const filtered = rows.filter((r) => !q || r.accname.toLowerCase().includes(q) || r.cityname.toLowerCase().includes(q));
+        const total = filtered.reduce((s, r) => s + r.balance, 0);
+
+        return `
+          <div id="topbar-slot"></div>
+          <main class="main-shell has-bottom-bar">
+            ${reportTabsMarkup(kind)}
+            <div class="section-head" style="margin-bottom:0.75rem;">
+              <div>
+                <h1 class="page-title">${isRec ? 'Receivable' : 'Payables'}</h1>
+                <p class="page-sub">Tap any account row to open its full ledger</p>
+              </div>
+            </div>
+
+            <div class="summary-banner ${isRec ? 'dr' : 'cr'}">
+              <div>
+                <div class="sb-label">Total ${isRec ? 'Receivable (Dr)' : 'Payables (Cr)'}</div>
+                <div style="font-size:0.8rem;opacity:0.85;">${filtered.length} account${filtered.length === 1 ? '' : 's'}</div>
+              </div>
+              <div class="sb-val">${formatINR(total)} ${isRec ? 'Dr' : 'Cr'}</div>
+            </div>
+
+            <div class="input-wrap has-lead" style="margin-bottom:0.9rem;">
+              <span class="input-lead">${icon('search', 18)}</span>
+              <input id="repSearchInput" class="input" type="search" value="${esc(isRec ? state.recSearch : state.paySearch)}" placeholder="Filter by account or city..." autocomplete="off" />
+            </div>
+
+            ${loading ? `
+              <div class="list-card"><div class="state-box"><div class="spinner"></div><span>Loading ${kind}...</span></div></div>
+            ` : error ? `
+              <div class="alert alert-error">${icon('alertCircle', 18)}<span>${esc(error)}</span></div>
+            ` : !filtered.length ? `
+              <div class="list-card"><div class="state-box">${icon(isRec ? 'arrowDownLeft' : 'arrowUpRight', 30)}<div>No ${isRec ? 'receivable' : 'payable'} balances found.</div></div></div>
+            ` : `
+              <div class="list-card">
+                ${filtered.map((r) => `
+                  <button type="button" class="list-row" data-rep-acc="${r.accid}">
+                    <div class="row-main">
+                      <div class="row-title">${esc(r.accname)}</div>
+                      <div class="row-meta">${esc(r.cityname || 'Open ledger statement')}</div>
+                    </div>
+                    <div class="row-right">
+                      <div class="row-amount">
+                        <span class="${isRec ? 'amt-dr' : 'amt-cr'}">${formatINR(r.balance)}</span>
+                        ${drcrBadge(isRec ? 'Dr' : 'Cr')}
+                      </div>
+                      ${icon('chevronRight', 18)}
+                    </div>
+                  </button>
+                `).join('')}
+              </div>
+            `}
+          </main>
+        `;
+      }
+
+      /* =====================================================================
+       * 13. MAIN RENDER & EVENT BINDING
+       * ===================================================================== */
+      let accSearchTimer = null;
+
+      function render() {
+        applyPreferences();
+        const root = document.getElementById('app');
+
+        switch (state.page) {
+          case 'login': root.innerHTML = viewLogin(); break;
+          case 'years': root.innerHTML = viewYears(); break;
+          case 'menu': root.innerHTML = viewMenu(); break;
+          case 'addVoucher': root.innerHTML = viewAddVoucher(); break;
+          case 'accounts': root.innerHTML = viewAccounts(); break;
+          case 'reports': root.innerHTML = viewReportsHub(); break;
+          case 'ledger': root.innerHTML = viewLedger(); break;
+          case 'receivable': root.innerHTML = viewSummaryReport('receivable'); break;
+          case 'payables': root.innerHTML = viewSummaryReport('payables'); break;
+          default: root.innerHTML = viewLogin();
+        }
+
+        renderTopbar();
+        bindEvents(root);
+        renderModals();
+        renderFab();
+      }
+
+      function bindEvents(root) {
+        // Generic navigation triggers
+        root.querySelectorAll('[data-nav]').forEach((btn) => {
+          btn.addEventListener('click', () => navigate(btn.dataset.nav));
+        });
+
+        /* --- LOGIN --- */
+        root.querySelector('#loginThemeBtn')?.addEventListener('click', () => {
+          state.theme = state.theme === 'dark' ? 'light' : 'dark';
+          applyPreferences();
+          render();
+        });
+        root.querySelector('#loginSettingsBtn')?.addEventListener('click', openSettingsModal);
+        bindPwaInstallButtons(root);
+        root.querySelectorAll('[data-login-mode]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.mode = btn.dataset.loginMode;
+            state.loginError = '';
+            applyPreferences();
+            render();
+          });
+        });
+        root.querySelector('#togglePassBtn')?.addEventListener('click', () => {
+          state.showPass = !state.showPass;
+          const p = root.querySelector('#loginPassword');
+          const cur = p ? p.value : '';
+          render();
+          const p2 = document.getElementById('loginPassword');
+          if (p2) { p2.value = cur; p2.focus(); }
+        });
+        root.querySelector('#fillDemoBtn')?.addEventListener('click', () => {
+          const c = root.querySelector('#loginCompany');
+          const p = root.querySelector('#loginPassword');
+          if (c) c.value = 'Shree Ganesh Traders';
+          if (p) p.value = '1234';
+        });
+        root.querySelector('#editEndpointBtn')?.addEventListener('click', openSettingsModal);
+
+        root.querySelector('#loginForm')?.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const cmpname = root.querySelector('#loginCompany').value.trim();
+          const password = root.querySelector('#loginPassword').value;
+          if (!cmpname || !password) {
+            state.loginError = 'Please enter both company name and password.';
+            render();
+            return;
+          }
+          state.loginBusy = true;
+          state.loginError = '';
+          state.cmpname = cmpname;
+          render();
+          try {
+            const resp = await apiRequest('company_login', {
+              method: 'POST',
+              body: { cmpname, password }
+            });
+            const years = normalizeLoginYears(resp, cmpname);
+            if (!years.length) {
+              throw new Error('No matching financial years returned for this company.');
+            }
+            state.availableYears = years;
+            state.cmpname = years[0].cmpname || cmpname;
+            state.loginBusy = false;
+            navigate('years', { resetStack: true });
+          } catch (err) {
+            state.loginBusy = false;
+            state.loginError = err.message || 'Sign in failed.';
+            render();
+          }
+        });
+
+        /* --- YEARS --- */
+        root.querySelector('#yrLogoutBtn')?.addEventListener('click', doLogout);
+        root.querySelectorAll('[data-select-year]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const cid = Number(btn.dataset.selectYear);
+            const yr = state.availableYears.find((y) => y.cmpid === cid);
+            if (!yr) return;
+            state.cmpid = yr.cmpid;
+            state.cmpname = yr.cmpname || state.cmpname;
+            state.yearname = yr.yearname;
+            state.fystart = yr.fystart;
+            state.selectedLedgerAccId = null;
+            state.kpiReceivable = null;
+            state.kpiPayable = null;
+            state.avDate = defaultVoucherDate(yr.fystart);
+            navigate('menu', { resetStack: true });
+          });
+        });
+
+        /* --- MENU --- */
+        root.querySelector('#switchYearBtn')?.addEventListener('click', () => navigate('years'));
+        root.querySelector('#menuLogoutBtn')?.addEventListener('click', doLogout);
+        root.querySelector('#kpiRecBtn')?.addEventListener('click', () => navigate('receivable'));
+        root.querySelector('#kpiPayBtn')?.addEventListener('click', () => navigate('payables'));
+
+        /* --- ADD VOUCHER --- */
+        root.querySelector('#avAccount')?.addEventListener('change', (e) => {
+          state.avAccountId = e.target.value;
+        });
+        root.querySelector('#avSearchAccBtn')?.addEventListener('click', () => {
+          openAccountPicker((id) => {
+            state.avAccountId = String(id);
+            render();
+          });
+        });
+        root.querySelectorAll('[data-av-type]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.avVouchType = Number(btn.dataset.avType);
+            const lock = VOUCH_MAP[state.avVouchType]?.lock;
+            if (lock) state.avDrCr = lock;
+            state.avError = '';
+            // Sync current text inputs before re-render
+            state.avDate = root.querySelector('#avDate')?.value || state.avDate;
+            state.avVouchNo = root.querySelector('#avVouchNo')?.value || '';
+            state.avAmount = root.querySelector('#avAmount')?.value || '';
+            state.avDesc = root.querySelector('#avDesc')?.value || '';
+            render();
+          });
+        });
+        root.querySelectorAll('[data-av-drcr]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            if (btn.disabled) return;
+            state.avDrCr = btn.dataset.avDrcr;
+            state.avDate = root.querySelector('#avDate')?.value || state.avDate;
+            state.avVouchNo = root.querySelector('#avVouchNo')?.value || '';
+            state.avAmount = root.querySelector('#avAmount')?.value || '';
+            state.avDesc = root.querySelector('#avDesc')?.value || '';
+            render();
+          });
+        });
+        root.querySelector('#avAmount')?.addEventListener('input', (e) => {
+          state.avAmount = e.target.value;
+          const p = root.querySelector('#avAmtPreview');
+          if (p) p.textContent = `${formatINR(Math.abs(num(e.target.value)))} ${state.avDrCr}`;
+        });
+        root.querySelector('#avClearBtn')?.addEventListener('click', () => {
+          state.avVouchNo = '';
+          state.avAmount = '';
+          state.avDesc = '';
+          state.avError = '';
+          state.avDate = defaultVoucherDate(state.fystart);
+          render();
+        });
+        root.querySelector('#addVoucherForm')?.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const accid = Number(root.querySelector('#avAccount').value);
+          const transdate = root.querySelector('#avDate').value;
+          const vouchno = root.querySelector('#avVouchNo').value.trim();
+          const rawAmt = Math.abs(num(root.querySelector('#avAmount').value));
+          const description = root.querySelector('#avDesc').value.trim();
+
+          state.avAccountId = accid ? String(accid) : '';
+          state.avDate = transdate;
+          state.avVouchNo = vouchno;
+          state.avAmount = root.querySelector('#avAmount').value;
+          state.avDesc = description;
+
+          if (!accid) {
+            state.avError = 'Please select an account.';
+            render();
+            return;
+          }
+          if (!transdate || transdate < state.fystart) {
+            state.avError = `Voucher date cannot be earlier than financial year start (${formatDate(state.fystart)}).`;
+            toast(state.avError, 'error');
+            render();
+            return;
+          }
+          if (rawAmt < 0.005) {
+            state.avError = 'Please enter a valid non-zero amount.';
+            render();
+            return;
+          }
+
+          const locked = VOUCH_MAP[state.avVouchType]?.lock;
+          const side = locked || state.avDrCr;
+          const signedAmt = side === 'Cr' ? -rawAmt : rawAmt;
+
+          state.avBusy = true;
+          state.avError = '';
+          render();
+          try {
+            await apiRequest('save_voucher', {
+              method: 'POST',
+              body: {
+                cmpid: state.cmpid,
+                accid,
+                transdate,
+                vouchtype: state.avVouchType,
+                vouchno,
+                description,
+                amount: signedAmt
+              }
+            });
+            state.avBusy = false;
+            state.avVouchNo = '';
+            state.avAmount = '';
+            state.avDesc = '';
+            state.kpiLoadedFor = null;
+            toast(`Voucher saved (${formatINR(signedAmt, true)}).`, 'success');
+            render();
+          } catch (err) {
+            state.avBusy = false;
+            state.avError = err.message || 'Could not save voucher.';
+            toast(state.avError, 'error');
+            render();
+          }
+        });
+
+        /* --- ACCOUNTS --- */
+        root.querySelector('#addAccountBtn')?.addEventListener('click', () => openAccountModal('add'));
+        root.querySelector('#accSearchInput')?.addEventListener('input', (e) => {
+          state.accountsSearch = e.target.value;
+          clearTimeout(accSearchTimer);
+          accSearchTimer = setTimeout(() => loadAccounts(state.accountsSearch), 180);
+        });
+        bindAccountRowEvents(root);
+
+        /* --- LEDGER --- */
+        root.querySelector('#ledgerAccSelect')?.addEventListener('change', (e) => {
+          const id = Number(e.target.value);
+          state.selectedLedgerAccId = id || null;
+          persistSession();
+          loadLedger(state.selectedLedgerAccId);
+        });
+        root.querySelector('#ledgerSearchAccBtn')?.addEventListener('click', () => {
+          openAccountPicker((id) => {
+            state.selectedLedgerAccId = id;
+            persistSession();
+            loadLedger(id);
+          });
+        });
+        root.querySelector('#runningBalToggle')?.addEventListener('click', () => {
+          state.runningBal = !state.runningBal;
+          applyPreferences();
+          render();
+        });
+        root.querySelector('#ledgerNewBtn')?.addEventListener('click', () => {
+          openVoucherModal({ mode: 'add', accid: state.selectedLedgerAccId });
+        });
+        root.querySelector('#ledgerEditBtn')?.addEventListener('click', () => {
+          if (!state.selectedTransId) return;
+          openVoucherModal({ mode: 'edit', accid: state.selectedLedgerAccId, transid: state.selectedTransId });
+        });
+        root.querySelector('#ledgerDelBtn')?.addEventListener('click', () => {
+          const entry = state.ledgerEntries.find((e) => e.transid === state.selectedTransId);
+          if (!entry || entry.isopening === 1) return;
+          confirmDialog({
+            title: 'Delete Voucher?',
+            message: `Delete ${vouchTypeName(entry.vouchtype)} entry of ${formatINR(entry.amount, true)} dated ${formatDate(entry.transdate)}?`,
+            confirmLabel: 'Delete',
+            danger: true,
+            onConfirm: async () => {
+              try {
+                await apiRequest('delete_voucher', {
+                  method: 'POST',
+                  body: { cmpid: state.cmpid, accid: state.selectedLedgerAccId, transid: entry.transid }
+                });
+                toast('Voucher deleted.', 'success');
+                loadLedger(state.selectedLedgerAccId);
+              } catch (err) {
+                toast(err.message || 'Delete failed.', 'error');
+              }
+            }
+          });
+        });
+
+        root.querySelectorAll('[data-ledger-row]').forEach((row) => {
+          row.addEventListener('click', () => {
+            const isOp = Number(row.dataset.isOp) === 1;
+            if (isOp) {
+              toast('Opening balance entries are locked. Edit from Accounts.', 'info');
+              return;
+            }
+            const id = Number(row.dataset.ledgerRow);
+            state.selectedTransId = state.selectedTransId === id ? null : id;
+            render();
+          });
+        });
+
+        /* --- RECEIVABLE / PAYABLES --- */
+        root.querySelector('#repSearchInput')?.addEventListener('input', (e) => {
+          const pos = e.target.selectionStart;
+          if (state.page === 'receivable') state.recSearch = e.target.value;
+          else state.paySearch = e.target.value;
+          render();
+          const el = document.getElementById('repSearchInput');
+          if (el) { el.focus(); try { el.setSelectionRange(pos, pos); } catch {} }
+        });
+        root.querySelectorAll('[data-rep-acc]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.selectedLedgerAccId = Number(btn.dataset.repAcc);
+            persistSession();
+            navigate('ledger');
+          });
+        });
+      }
+
+      /* =====================================================================
+       * 14. PWA INSTALL PROMPT, OFFLINE STATUS & SERVICE WORKER
+       * ===================================================================== */
+      let deferredInstallPrompt = null;
+      const isStandaloneApp = () =>
+        window.matchMedia?.('(display-mode: standalone)').matches || window.navigator.standalone === true;
+      const isIOSDevice = () => /iphone|ipad|ipod/i.test(window.navigator.userAgent || '');
+
+      function pwaInstallButtonMarkup(context) {
+        if (isStandaloneApp()) return '';
+        if (deferredInstallPrompt) {
+          if (context === 'login') {
+            return `<button type="button" class="btn btn-secondary btn-block" data-pwa-install style="margin-top:0.85rem;">${icon('download', 17)} Install App on Phone</button>`;
+          }
+          return `
+            <div class="divider" style="margin:0.15rem 0;"></div>
+            <div class="helper-row">
+              <span>Install Hind Acc 10.0 on your home screen</span>
+              <button type="button" class="btn btn-primary btn-sm" data-pwa-install>${icon('download', 15)} Install</button>
+            </div>
+          `;
+        }
+        if (isIOSDevice()) {
+          if (context === 'login') {
+            return `<button type="button" class="btn btn-secondary btn-block" data-pwa-ios style="margin-top:0.85rem;">${icon('download', 17)} Install on iPhone / iPad</button>`;
+          }
+          return `
+            <div class="divider" style="margin:0.15rem 0;"></div>
+            <div class="helper-row">
+              <span>Add Hind Acc 10.0 to iPhone home screen</span>
+              <button type="button" class="btn btn-secondary btn-sm" data-pwa-ios>Guide</button>
+            </div>
+          `;
+        }
+        return '';
+      }
+
+      function bindPwaInstallButtons(scope) {
+        scope.querySelectorAll('[data-pwa-install]').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            if (!deferredInstallPrompt) return;
+            deferredInstallPrompt.prompt();
+            const choice = await deferredInstallPrompt.userChoice;
+            if (choice && choice.outcome === 'accepted') {
+              deferredInstallPrompt = null;
+              toast('Hind Acc 10.0 installed!', 'success');
+              render();
+            }
+          });
+        });
+        scope.querySelectorAll('[data-pwa-ios]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            openModal({
+              id: 'ios-install',
+              title: 'Install on iPhone / iPad',
+              body: `
+                <ol style="margin:0;padding-left:1.25rem;line-height:1.8;color:var(--text-2);">
+                  <li>Tap the <strong>Share</strong> button in Safari.</li>
+                  <li>Scroll down and tap <strong>Add to Home Screen</strong>.</li>
+                  <li>Tap <strong>Add</strong> to launch Hind Acc 10.0 full-screen.</li>
+                </ol>
+              `,
+              footer: `<button type="button" class="btn btn-primary" data-modal-close>Got it</button>`
+            });
+          });
+        });
+      }
+
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        if (state.page === 'login') render();
+      });
+
+      window.addEventListener('appinstalled', () => {
+        deferredInstallPrompt = null;
+        toast('Hind Acc 10.0 installed to home screen.', 'success');
+        if (state.page === 'login') render();
+      });
+
+      window.addEventListener('offline', () => {
+        toast('You are offline. Preview Mode stays available.', 'info');
+      });
+      window.addEventListener('online', () => {
+        toast('Back online.', 'success');
+      });
+
+      if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js').catch(() => {});
+        });
+      }
+
+      /* =====================================================================
+       * 15. BOOTSTRAP
+       * ===================================================================== */
+      // Ensure valid restored session
+      if (state.page !== 'login' && !state.cmpid && state.page !== 'years') {
+        state.page = 'login';
+      }
+      if (state.page === 'years' && !state.availableYears.length) {
+        state.page = 'login';
+      }
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && state.modals.length > 0) {
+          closeTopModal();
+        }
+      });
+
+      render();
+      onPageEnter(state.page);
+    })();
+  </script>
+</body>
+</html>
